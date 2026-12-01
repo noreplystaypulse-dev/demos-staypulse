@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cardápio · Nakê Premium Sushi</title>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#0f0e0c;--gold:#c4a048;--gold2:#e6cb83;--ink:#efe8d8;--mut:#a59d8b}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Montserrat,sans-serif;background:#3a3832;color:var(--ink)}
+.bar{position:sticky;top:0;background:#0d0c0a;border-bottom:1px solid rgba(196,160,72,.3);display:flex;gap:.6rem;justify-content:center;align-items:center;padding:.7rem;flex-wrap:wrap;font-size:.85rem;z-index:2}
+.bar button,.bar a{border:1px solid var(--gold);padding:.6rem 1.1rem;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;font-family:Montserrat;background:none;color:var(--ink)}
+.bar button{background:var(--gold);color:#0d0c0a}
+.page{width:min(210mm,100%);min-height:297mm;margin:20px auto;background:var(--bg);padding:14mm 13mm;box-shadow:0 10px 40px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.page::before{content:"";position:absolute;inset:7mm;border:1px solid rgba(196,160,72,.35);pointer-events:none}
+.hd{text-align:center;padding:4mm 0 6mm}
+.hd img{width:150px;margin:0 auto;display:block}
+.hd p{margin:8px 0 0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.rod{display:grid;grid-template-columns:1fr 1fr;gap:10mm;border-block:1px solid rgba(196,160,72,.35);padding:5mm 0;margin-bottom:4mm}
+.rod h3{font-family:Italiana,serif;font-weight:400;font-size:22px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2mm;color:var(--gold2)}
+.rod h3 span{font-family:"Great Vibes",cursive;text-transform:none;letter-spacing:0;font-size:20px;margin-right:4px}
+.rod div div{display:flex;justify-content:space-between;font-size:11px;padding:1.2mm 0;border-bottom:1px dotted rgba(165,157,139,.35)}
+.rod small{color:var(--mut);display:block;font-size:9px}
+.cols{columns:2;column-gap:10mm}
+.cat{font-family:Italiana,serif;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin:5mm 0 1.5mm;break-after:avoid;border-bottom:1px solid var(--gold);padding-bottom:1mm}
+.it{padding:1.4mm 0;break-inside:avoid}
+.it .l{display:flex;align-items:baseline;gap:5px}
+.it b{font-weight:600;font-size:11.5px}
+.it b i{font-style:normal;color:var(--gold);font-weight:500;font-size:9.5px;margin-left:3px}
+.it .d{flex:1;border-bottom:1px dotted rgba(165,157,139,.45);transform:translateY(-3px)}
+.it .p{font-family:Italiana,serif;font-size:15px;color:var(--gold2);white-space:nowrap}
+.it small{display:block;color:var(--mut);font-size:9.5px;line-height:1.35;margin-top:.5mm}
+.ft{margin-top:6mm;padding-top:3mm;border-top:1px solid rgba(196,160,72,.35);display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:var(--mut);flex-wrap:wrap}
+@media(max-width:640px){.cols{columns:1}.rod{grid-template-columns:1fr}.page{padding:8vw 6vw}}
+@media print{body{background:#0f0e0c}.bar{display:none}.page{margin:0;width:auto;box-shadow:none;min-height:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Cardápio gerado pelo painel <button onclick="print()">Salvar em PDF / Imprimir</button><a href="../">Voltar ao site</a></div>
+<div class="page">
+  <div class="hd"><img id="lg" alt="Nakê Premium Sushi"><p id="sub"></p></div>
+  <div class="rod" id="rod"></div>
+  <div class="cols" id="list"></div>
+  <div class="ft"><span id="end"></span><span id="tel"></span><span>@<span id="ig"></span></span></div>
+</div>
+<script src="../js/store.js"></script>
+<script>
+const S = window.NakeStore, DB = S.load(), C = S.cfg(DB);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fix = s => s && !/^(data:|https?:)/.test(s) ? '../' + s : s;
+const v = n => Number(n || 0).toFixed(2).replace('.', ',');
+$('lg').src = fix(C.logo || 'img/logo.png');
+$('sub').textContent = 'Cardápio · ' + new Date().toLocaleDateString('pt-BR');
+$('end').textContent = C.endereco + ' · ' + C.bairro; $('tel').textContent = 'Reservas: ' + C.telefone; $('ig').textContent = C.instagram;
+$('rod').innerHTML = [['tradicional', 'Rodízio'], ['premium', 'Rodízio premium']].map(([k, t]) => `<div><h3><span>Valores</span>${t}</h3>` + (C.rodizio[k] || []).map(r => `<div><span>${esc(r.nome)}<small>${esc(r.quando)}</small></span><b>R$ ${v(r.preco)}</b></div>`).join('') + '</div>').join('');
+const IT = DB.itens.filter(i => i.ativo);
+$('list').innerHTML = S.CATS.filter(c => IT.some(i => i.cat === c)).map(c => `<div class="cat">${esc(c)}</div>` + IT.filter(i => i.cat === c).map(i => `<div class="it"><div class="l"><b>${esc(i.nome)}${i.qtd ? `<i>(${esc(i.qtd)})</i>` : ''}</b><span class="d"></span><span class="p">${i.preco ? v(i.preco) : ''}</span></div>${i.desc ? `<small>${esc(i.desc)}</small>` : ''}</div>`).join('')).join('');
+if (/print=1/.test(location.search)) addEventListener('load', () => setTimeout(print, 600));
+</script>
+</body>
+</html>
