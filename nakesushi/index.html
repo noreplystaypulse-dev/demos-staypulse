@@ -101,7 +101,8 @@ body.mo .hb i:nth-child(1){top:22px;transform:rotate(45deg)}body.mo .hb i:nth-ch
 
 /* marquee */
 .marq{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:1.1rem 0}
-.marq div{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite}
+.marq div{display:flex;gap:3rem;width:max-content;animation:mq 32s linear infinite}
+.marq:hover div{animation-play-state:paused}
 .marq span{font-family:Italiana,serif;font-size:1.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:3rem}
 .marq span::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -347,6 +348,7 @@ footer{background:#090807;border-top:1px solid var(--line);padding:60px 0 30px}
   [data-r],.split .w>span{opacity:1!important;transform:none!important}
   [data-r="clip"]::before{display:none}
   #intro{display:none}
+  .marq div{animation:mq 60s linear infinite!important}
 }
 </style>
 </head>
@@ -692,13 +694,17 @@ function onScroll() { tick = false; const y = scrollY, H = innerHeight;
   prog.style.width = (y / (document.documentElement.scrollHeight - H) * 100) + '%';
   if (!reduce) {
     par.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return; const c = r.top + r.height / 2 - H / 2; el.style.transform = `translate3d(0,${c * +el.dataset.par}px,0)`; });
-    plate.style.transform = `rotate(${y * .12}deg)`;
   }
   let cur = ''; secs.forEach(s => { if (s.getBoundingClientRect().top < H * .4) cur = s.id; });
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
 }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true}); onScroll();
-if (!reduce) plate.style.animation = 'none';
+/* prato girando sem parar, devagar, e um pouco mais rápido ao rolar */
+plate.style.animation = 'none';
+const t0 = performance.now(), vel = reduce ? 4 : 7.2; let ang = 0, lastY = scrollY, boost = 0;
+(function spin(t) { const dy = scrollY - lastY; lastY = scrollY; if (!reduce) boost += dy * .12;
+  ang = (t - t0) / 1000 * vel + boost; const bob = reduce ? 0 : Math.sin((t - t0) / 1600) * 6;
+  plate.style.transform = `translateY(${bob}px) rotate(${ang}deg)`; requestAnimationFrame(spin); })(t0);
 
 /* brilho que segue o mouse */
 if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) { const g = $('glow'); g.style.opacity = 1;
