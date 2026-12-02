@@ -141,7 +141,8 @@
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .hint.gone{opacity:0}
   .feedbrand{position:absolute;left:0;right:0;bottom:0;z-index:14;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--faint);padding:8px 0;background:linear-gradient(0deg,rgba(6,13,27,.7),transparent)}
-  .feedbrand img{height:13px;filter:brightness(0) invert(1);opacity:.6}
+  .feedbrand .logo-chip{padding:3px 6px}
+  .feedbrand .logo-chip img{height:12px}
   .feedbrand a{color:var(--faint);text-decoration:underline;text-underline-offset:2px}
 
   #toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);z-index:60;background:var(--white);color:var(--navy);font-size:13px;font-weight:500;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .28s;max-width:300px;text-align:center}
@@ -214,7 +215,7 @@
       <div class="pills" id="pills"></div>
     </div>
     <div class="slides" id="slides"></div>
-    <div class="feedbrand">cardápio por <img src="assets/staymenu-logo.png" alt="StayMenu"></div>
+    <div class="feedbrand">cardápio por <span class="logo-chip"><img src="assets/staymenu-logo.png" alt="StayMenu"></span></div>
   </main>
 
   <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
