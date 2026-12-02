@@ -50,5 +50,39 @@
   const urls = {};
   async function videoUrl(v) { if (!v || !v.startsWith('idb:')) return v || ''; if (urls[v]) return urls[v]; const b = await getVideo(v); return b ? (urls[v] = URL.createObjectURL(b)) : ''; }
 
-  window.AliciaMenu = { DEFAULT, KEY, load, save, reset, putVideo, videoUrl };
+  /* métricas: o cardápio registra neste aparelho o que o cliente vê, quanto tempo fica em cada prato,
+     curtidas, compartilhamentos e horários. Na versão oficial isso vai para a nuvem e soma todas as mesas. */
+  const SKEY = 'sm_stats_alicia';
+  const vazio = () => ({ pratos: {}, horas: Array(24).fill(0), dias: Array(7).fill(0), aberturas: 0 });
+  function stats() { try { const o = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (o && o.pratos) return o; } catch (e) {} return vazio(); }
+  function track(tipo, nome, extra) {
+    const st = stats(), now = new Date();
+    if (tipo === 'open') { st.aberturas++; st.horas[now.getHours()]++; st.dias[now.getDay()]++; }
+    else if (nome) {
+      const p = st.pratos[nome] || (st.pratos[nome] = { v: 0, t: 0, l: 0, s: 0, m: 0, q: 0 });
+      if (tipo === 'view') p.v++;
+      if (tipo === 'time') { const ms = Math.min(+extra || 0, 120000); p.t += ms; if (ms >= 8000) p.q++; }
+      if (tipo === 'like') p.l++;
+      if (tipo === 'unlike') p.l = Math.max(0, p.l - 1);
+      if (tipo === 'share') p.s++;
+      if (tipo === 'more') p.m++;
+    }
+    try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function resetStats() { try { localStorage.removeItem(SKEY); } catch (e) {} }
+  /* números de exemplo (30 dias) para a demonstração não começar vazia */
+  function exemplo() {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const st = vazio(), H = [0,0,0,0,0,0,2,3,4,5,8,14,30,34,18,8,7,10,18,32,40,36,22,8], D = [62,34,38,41,48,70,88];
+    H.forEach((v, i) => st.horas[i] = Math.round(v * 9)); D.forEach((v, i) => st.dias[i] = v * 4); st.aberturas = st.horas.reduce((a, b) => a + b, 0);
+    DEFAULT.categorias.forEach(c => c.pratos.forEach(p => {
+      const base = p.likes || 80, k = .7 + rnd() * .7, v = Math.round(base * 6.2 * k);
+      st.pratos[p.nome] = { v, t: Math.round(v * (3200 + base * 22 + rnd() * 3500)), l: Math.round(base * (.8 + rnd() * .4)), s: Math.round(base * .09 * k), m: Math.round(v * (.12 + rnd() * .1)), q: Math.round(v * (.05 + rnd() * .12)) };
+    }));
+    return st;
+  }
+  function juntar(a, b) { const o = vazio(); [a, b].forEach(x => { x.horas.forEach((v, i) => o.horas[i] += v); x.dias.forEach((v, i) => o.dias[i] += v); o.aberturas += x.aberturas;
+      Object.entries(x.pratos).forEach(([n, p]) => { const t = o.pratos[n] || (o.pratos[n] = { v: 0, t: 0, l: 0, s: 0, m: 0, q: 0 }); Object.keys(t).forEach(k => t[k] += p[k] || 0); }); }); return o; }
+
+  window.AliciaMenu = { DEFAULT, KEY, load, save, reset, putVideo, videoUrl, track, stats, resetStats, exemplo, juntar };
 })();

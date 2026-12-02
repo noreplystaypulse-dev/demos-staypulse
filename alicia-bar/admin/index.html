@@ -51,6 +51,40 @@
   .iconbtn:hover{background:#fdECEC}
   .saved{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(14px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
   .saved.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+  .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:600 14px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:var(--navy);color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;color:var(--navy)}
+  .kpi small{color:var(--muted);font-size:12px}
+  .sug{background:linear-gradient(135deg,#0f1e3d,#13315e);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .sug .ico{font-size:30px}
+  .sug p{margin:0;flex:1;min-width:200px;font-size:14px;line-height:1.5;color:#d6e2f5}
+  .sug p b{color:#fff}
+  .sug .btn{background:linear-gradient(135deg,#ff6a2b,#ff2e54);color:#fff}
+  .sug .btn.done{background:#e4f7f2;color:#0c5a50}
+  .bars{display:grid;gap:8px}
+  .bar{display:grid;grid-template-columns:minmax(0,1.4fr) 2fr auto;gap:10px;align-items:center;font-size:13px}
+  .bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .tr{height:10px;border-radius:999px;background:#eef1f7;overflow:hidden}
+  .bar .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#00d9c6);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .bar.hot .tr i{background:linear-gradient(90deg,#ff6a2b,#ff2e54)}
+  .bar .vl{font-weight:600;color:var(--navy);min-width:62px;text-align:right}
+  .hrs{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:8px}
+  .hrs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .hrs i{display:block;width:100%;border-radius:4px 4px 0 0;background:#cfe9e6;transition:height .8s}
+  .hrs .pk i{background:var(--teal)}
+  .hrs small{font-size:9px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .hint2{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+  .sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin:0;color:#0c5a50}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .flag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;margin:0;color:var(--ink);user-select:none}
+  .flag input,.sw input{width:auto;margin:0}
+  .flag.on.chef{background:#0f1e3d;color:#fff;border-color:#0f1e3d}
+  .flag.on.top{background:#ff4a3d;color:#fff;border-color:#ff4a3d}
+  @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,1fr) 1fr auto}}
 </style>
 </head>
 <body>
@@ -59,12 +93,20 @@
   <div class="title">Painel do lojista<small id="hName">Alicia Bar Restaurante</small></div>
   <div class="actions">
     <button class="btn ghost sm" onclick="preview()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Pré-visualizar</button>
-    <button class="btn ghost sm" onclick="exportJSON()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Exportar</button>
     <button class="btn primary sm" onclick="save()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Salvar</button>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="tabs" role="tablist"><button class="on" data-tab="tCard" onclick="aba(this)">🍽️ Cardápio</button><button data-tab="tMet" onclick="aba(this)">📊 Métricas</button></div>
+  <section id="tMet" hidden>
+    <div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <span>Na demonstração os números são <b>de exemplo</b> (últimos 30 dias) somados ao que você faz no cardápio neste aparelho. Na versão oficial, somam todas as mesas.</span>
+      <label class="sw"><input type="checkbox" id="mEx" checked onchange="metricas()"><span></span> dados de exemplo</label>
+    </div>
+    <div id="mBox"></div>
+  </section>
+  <section id="tCard">
   <div class="note">
     <b>Como funciona:</b> aqui você edita o cardápio, os preços e anexa os vídeos dos pratos. Clique em <b>Salvar</b> e depois em <b>Pré-visualizar</b> pra ver como o cliente vê na mesa.<br>
     📹 <b>Vídeos:</b> cada prato já vem com um vídeo demonstrativo. O arquivo que você anexa fica <u>salvo neste aparelho</u>, pra teste. Pra o vídeo aparecer de verdade pro cliente (em qualquer celular), a gente publica ele pela StayPulse. Se você já tem o vídeo num link (mp4), cole no campo "link do vídeo" e ele vale pra todos.
@@ -83,11 +125,11 @@
   <h3 style="font-size:14px;margin:0 0 10px;color:var(--muted)">Cardápio</h3>
   <div id="cats"></div>
   <button class="add" onclick="addCat()">+ Adicionar categoria</button>
+  </section>
 </div>
 
 <div class="foot">
   <button class="btn ghost" onclick="resetDemo()">Restaurar demonstração</button>
-  <button class="btn ghost" onclick="exportJSON()">Exportar cardápio (JSON)</button>
   <button class="btn primary" onclick="save()">Salvar alterações</button>
 </div>
 <div class="saved" id="saved">Salvo ✓</div>
@@ -126,6 +168,10 @@ function render(){
         <div class="prato-row">
           <div><label>Preço</label><input value="${esc(p.preco||'')}" data-ci="${ci}" data-pi="${pi}" data-f="preco" placeholder="R$ 0,00"></div>
           <div><label>Preço antigo (opcional)</label><input value="${esc(p.de||'')}" data-ci="${ci}" data-pi="${pi}" data-f="de" placeholder="R$ 0,00"></div>
+        </div>
+        <div class="flags">
+          <label class="flag chef ${p.chef?'on':''}"><input type="checkbox" data-flag="chef" data-ci="${ci}" data-pi="${pi}" ${p.chef?'checked':''}>👨‍🍳 Sugestão do chef</label>
+          <label class="flag top ${p.top?'on':''}"><input type="checkbox" data-flag="top" data-ci="${ci}" data-pi="${pi}" ${p.top?'checked':''}>🔥 Mais pedido</label>
         </div>
         <div class="field" style="margin-top:10px"><label>Descrição</label><textarea data-ci="${ci}" data-pi="${pi}" data-f="desc" placeholder="Ingredientes, acompanhamentos...">${esc(p.desc||'')}</textarea></div>
         <div class="vid">
@@ -171,6 +217,7 @@ function attach(){
     showSaved("Enviando vídeo…");
     AliciaMenu.putVideo(f).then(id=>{ M.categorias[+ci].pratos[+pi].video=id; render(); save(); }).catch(()=>showSaved("Não foi possível guardar o vídeo neste aparelho"));
   }));
+  document.querySelectorAll("[data-flag]").forEach(c=>c.onchange=()=>{ const p=M.categorias[+c.dataset.ci].pratos[+c.dataset.pi]; p[c.dataset.flag]=c.checked; c.parentElement.classList.toggle("on",c.checked); save(); });
   document.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.vdel.split(":"); M.categorias[+ci].pratos[+pi].video=""; render(); save(); });
 }
 
@@ -185,20 +232,50 @@ function save(){
   try{ AliciaMenu.save(M); showSaved("Salvo ✓ · já aparece no cardápio"); }
   catch(e){ showSaved("Erro ao salvar"); }
 }
-function resetDemo(){ if(!confirm("Voltar o cardápio de demonstração original neste aparelho?"))return; AliciaMenu.reset(); M=AliciaMenu.load(); let auto; document.addEventListener("input",()=>{ clearTimeout(auto); auto=setTimeout(save,900); });
-bindResto(); render(); showSaved("Demonstração restaurada"); }
-function exportJSON(){
-  const c=JSON.parse(JSON.stringify(M)); let locais=0;
-  c.categorias.forEach(cat=>cat.pratos.forEach(p=>{ if(p.video&&/^(idb|blob):/.test(p.video)){ p.video=""; locais++; } }));
-  const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="cardapio-alicia.json"; a.click();
-  showSaved(locais? ("Exportado ("+locais+" vídeo(s) local não vão no arquivo)") : "Exportado ✓");
-}
+function resetDemo(){ if(!confirm("Voltar o cardápio de demonstração original neste aparelho?"))return; AliciaMenu.reset(); M=AliciaMenu.load(); bindResto(); render(); showSaved("Demonstração restaurada"); }
 function preview(){ save(); window.open("../","_blank"); }
 let st; function showSaved(t){ const e=document.getElementById("saved"); e.textContent=t; e.classList.add("show"); clearTimeout(st); st=setTimeout(()=>e.classList.remove("show"),2600); }
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-let auto; document.addEventListener("input",()=>{ clearTimeout(auto); auto=setTimeout(save,900); });
+function aba(b){ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b)); ["tCard","tMet"].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab); document.querySelector(".foot").style.display=b.dataset.tab==="tCard"?"":"none"; if(b.dataset.tab==="tMet") metricas(); window.scrollTo(0,0); }
+const fmtT=ms=>{ const s=Math.round(ms/1000); return s<60? s+"s" : Math.floor(s/60)+"min "+(s%60)+"s"; };
+const nf=n=>Number(n).toLocaleString("pt-BR");
+function todos(){ const o=[]; M.categorias.forEach(c=>c.pratos.forEach(p=>o.push(p))); return o; }
+function barras(lista, val, txt, max, hot){ return '<div class="bars">'+lista.map((x,i)=>`<div class="bar ${hot&&i===0?'hot':''}"><span class="nm">${i+1}. ${esc(x.nome)}</span><span class="tr"><i data-w="${max?Math.max(3,val(x)/max*100):0}"></i></span><span class="vl">${txt(x)}</span></div>`).join('')+'</div>'; }
+function metricas(){
+  const real=AliciaMenu.stats(), st=document.getElementById("mEx").checked? AliciaMenu.juntar(AliciaMenu.exemplo(), real) : real;
+  const L=todos().map(p=>{ const d=st.pratos[p.nome]||{v:0,t:0,l:0,s:0,m:0,q:0}; return Object.assign({nome:p.nome,ref:p,score:d.v+d.l*3+d.s*5+d.m*2,med:d.v?d.t/d.v:0},d); });
+  const tot=L.reduce((a,x)=>({v:a.v+x.v,t:a.t+x.t,l:a.l+x.l,s:a.s+x.s}),{v:0,t:0,l:0,s:0});
+  const box=document.getElementById("mBox");
+  if(!tot.v && !st.aberturas){ box.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">Ainda não há interações neste aparelho. Abra o cardápio, passe pelos pratos e volte aqui — ou ligue os dados de exemplo.</div>'; return; }
+  const esc_=[...L].sort((a,b)=>b.score-a.score), top=esc_[0];
+  const vis=[...L].sort((a,b)=>b.v-a.v).slice(0,8), tempo=[...L].filter(x=>x.v).sort((a,b)=>b.med-a.med).slice(0,8), quase=[...L].sort((a,b)=>(b.q-b.l*.3)-(a.q-a.l*.3)).slice(0,5), curt=[...L].sort((a,b)=>b.l-a.l).slice(0,5);
+  const hmax=Math.max(...st.horas,1), pk=st.horas.indexOf(Math.max(...st.horas)), dmax=Math.max(...st.dias,1), DN=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], dpk=st.dias.indexOf(Math.max(...st.dias));
+  const chef=todos().filter(p=>p.chef).map(p=>p.nome);
+  box.innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><b>${nf(st.aberturas)}</b><small>vezes que abriram o cardápio</small></div>
+      <div class="kpi"><b>${nf(tot.v)}</b><small>pratos vistos</small></div>
+      <div class="kpi"><b>${fmtT(tot.v?tot.t/tot.v:0)}</b><small>tempo médio em cada prato</small></div>
+      <div class="kpi"><b>${nf(tot.l)}</b><small>curtidas · ${nf(tot.s)} compartilhamentos</small></div>
+    </div>
+    <div class="sug"><span class="ico">🔥</span><p><b>${esc(top.nome)}</b> é o prato mais escolhido: ${nf(top.v)} visualizações, ${nf(top.l)} curtidas e ${fmtT(top.med)} de atenção em média. Que tal destacar como <b>Mais pedido</b> no cardápio?</p>
+      ${top.ref.top?'<button class="btn done" disabled>✓ Já está destacado</button>':`<button class="btn" onclick="destacar(${JSON.stringify(top.nome).replace(/"/g,'&quot;')})">Destacar como mais pedido</button>`}</div>
+    <div class="card"><h3>👀 O que mais chamou a atenção</h3><p class="hint2">Pratos mais vistos no cardápio em vídeo.</p>${barras(vis,x=>x.v,x=>nf(x.v),vis[0].v,true)}</div>
+    <div class="card"><h3>⏱️ Quanto tempo ficou olhando cada prato</h3><p class="hint2">Tempo médio na tela de cada prato. Mais tempo = mais desejo.</p>${barras(tempo,x=>x.med,x=>fmtT(x.med),tempo.length?tempo[0].med:0)}</div>
+    <div class="two">
+      <div class="card"><h3>❤️ Mais curtidos</h3>${barras(curt,x=>x.l,x=>nf(x.l),curt[0].l)}</div>
+      <div class="card"><h3>🤔 O que quase pediu e desistiu</h3><p class="hint2">Ficou 8 s ou mais olhando, mas passou. Bom para promoção ou combo.</p>${barras(quase,x=>x.q,x=>nf(x.q),quase[0].q)}</div>
+    </div>
+    <div class="card"><h3>🕐 Horários de pico</h3><p class="hint2">Quando o cardápio mais é aberto. Pico às <b>${pk}h</b> · dia mais movimentado: <b>${["domingo","segunda","terça","quarta","quinta","sexta","sábado"][dpk]}</b>.</p>
+      <div class="hrs">${st.horas.map((v,h)=>`<div class="${h===pk?'pk':''}"><i style="height:0" data-h="${v/hmax*100}"></i><small>${h%3===0?h+'h':''}</small></div>`).join('')}</div></div>
+    <div class="card"><h3>📅 Dias da semana</h3><div class="hrs" style="height:90px">${st.dias.map((v,d)=>`<div class="${d===dpk?'pk':''}"><i style="height:0" data-h="${v/dmax*100}"></i><small>${DN[d]}</small></div>`).join('')}</div></div>
+    <div class="card"><h3>👨‍🍳 Sugestões do chef</h3><p class="hint2" style="margin:0">${chef.length?'Destacados agora: <b>'+chef.map(esc).join(', ')+'</b>.':'Nenhum prato marcado. Na aba Cardápio, marque “Sugestão do chef” no prato que a casa quer empurrar.'}</p></div>
+    <div style="text-align:center"><button class="btn ghost sm" onclick="if(confirm('Zerar as interações registradas neste aparelho?')){AliciaMenu.resetStats();metricas();}">Zerar interações deste aparelho</button></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ box.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"); box.querySelectorAll("[data-h]").forEach(i=>i.style.height=i.dataset.h+"%"); }));
+}
+function destacar(nome){ todos().forEach(p=>{ p.top = p.nome===nome; }); save(); render(); metricas(); showSaved("🔥 "+nome+" agora aparece como Mais pedido"); }
+let auto; document.addEventListener("input",e=>{ if(e.target.closest("#tMet")) return; clearTimeout(auto); auto=setTimeout(save,900); });
 bindResto(); render();
 </script>
 </body>

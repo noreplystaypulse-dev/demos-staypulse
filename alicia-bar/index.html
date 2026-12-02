@@ -49,6 +49,41 @@
   .mesa-foot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 
   #feed{position:absolute;inset:0;z-index:10}
+  /* transição "abrindo o app" */
+  #splash{position:absolute;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(80% 50% at 50% 45%,rgba(0,184,169,.25),transparent 70%),#060d1b}
+  #splash .ring{position:relative;width:118px;height:118px;margin:0 auto;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#00d9c6,#ffb020,#ff2e54,#8a5cff,#00d9c6)}
+  #splash .ring img{width:100%;height:100%;border-radius:50%;background:#fff;border:4px solid #060d1b;object-fit:cover;display:block}
+  #splash .tx{margin-top:16px;text-align:center;font-size:13px;color:var(--muted);opacity:0}
+  #splash .tx b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+  #app.opening #splash{animation:spl 1.25s ease forwards}
+  #app.opening #splash .ring{animation:ringin .5s cubic-bezier(.2,1.4,.4,1) both,ringspin 1.1s linear .3s}
+  #app.opening #splash .tx{animation:txin .4s ease .25s forwards}
+  @keyframes spl{0%{opacity:0}15%{opacity:1}72%{opacity:1}100%{opacity:0}}
+  @keyframes ringin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes ringspin{to{filter:hue-rotate(360deg)}}
+  @keyframes txin{to{opacity:1}}
+  .ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,#00d9c6 0,#00b8a9 60%,#0a7d75 100%);transform:scale(0);z-index:45;pointer-events:none}
+  #app.opening .ripple{animation:rip .55s cubic-bezier(.7,0,.3,1) forwards}
+  @keyframes rip{to{transform:scale(1)}}
+  #app.opening #mesa{transform:scale(.92);filter:blur(2px)}
+  #feed.enter .slide:first-child .poster{animation:zin 1s cubic-bezier(.2,.8,.2,1) both}
+  #feed.enter .topbar{animation:fdown .6s cubic-bezier(.2,.8,.2,1) .1s both}
+  #feed.enter .pill{animation:fdown .5s cubic-bezier(.2,.8,.2,1) both}
+  #feed.enter .slide:first-child .info>*{animation:fup .6s cubic-bezier(.2,.8,.2,1) both}
+  #feed.enter .slide:first-child .info>*:nth-child(2){animation-delay:.08s}#feed.enter .slide:first-child .info>*:nth-child(3){animation-delay:.16s}#feed.enter .slide:first-child .info>*:nth-child(4){animation-delay:.24s}
+  #feed.enter .slide:first-child .rail .act{animation:fleft .55s cubic-bezier(.2,1.3,.4,1) both}
+  #feed.enter .slide:first-child .rail .act:nth-child(2){animation-delay:.1s}
+  @keyframes zin{from{transform:scale(1.18);filter:brightness(.4)}to{transform:none;filter:none}}
+  @keyframes fdown{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes fup{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes fleft{from{transform:translateX(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+  /* selos */
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:7px}
+  .tag.chef{background:#fff;color:#0f1e3d}
+  .tag.top{background:linear-gradient(135deg,#ff6a2b,#ff2e54);color:#fff}
+  .tags .cat-badge{margin:0}
+  @media(prefers-reduced-motion:reduce){#app.opening #splash,#app.opening .ripple,#feed.enter *{animation-duration:.01s!important}}
   .slides{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
   .slides::-webkit-scrollbar{display:none}
   .slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
@@ -131,7 +166,7 @@
       <p class="meta" id="restoMeta"></p>
       <p class="ask">Como podemos ajudar?</p>
       <p class="ask-sub">Veja cada prato em vídeo antes de pedir — deslize como no seu feed.</p>
-      <button class="cta primary" onclick="entrar()">
+      <button class="cta primary" onclick="entrar(event)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         Ver cardápio
       </button>
@@ -151,7 +186,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         <span id="igName"></span>
       </a>
-      <a href="admin/">Painel do lojista</a>
+      <a href="admin/">Painel da loja</a>
     </div>
   </section>
 
@@ -164,7 +199,7 @@
       <div class="pills" id="pills"></div>
     </div>
     <div class="slides" id="slides"></div>
-    <div class="feedbrand">cardápio por <img src="assets/staymenu-logo.png" alt="StayMenu"> · <a href="admin/">painel do lojista</a></div>
+    <div class="feedbrand">cardápio por <img src="assets/staymenu-logo.png" alt="StayMenu"></div>
   </main>
 
   <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
@@ -180,6 +215,7 @@
     </div>
   </div>
   <div id="toast"></div>
+  <div id="splash"><div><div class="ring"><img id="splLogo" src="assets/alicia-logo.png" alt=""></div><div class="tx"><b id="splName">Alicia</b>abrindo o cardápio em vídeo</div></div></div>
 </div>
 
 <script src="js/menu.js"></script>
@@ -189,6 +225,8 @@ const DEFAULT = AliciaMenu.DEFAULT;
 let RESTAURANTE = DEFAULT;
 RESTAURANTE = AliciaMenu.load();
 
+/* métricas da demo: guardadas neste aparelho e lidas pelo painel */
+function track(tipo, nome, extra){ try{ AliciaMenu.track(tipo, nome, extra); }catch(e){} }
 const LKEY="sm_likes_alicia"; let liked={};
 try{ liked = JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch(e){ liked={}; }
 function saveLikes(){ try{ localStorage.setItem(LKEY, JSON.stringify(liked)); }catch(e){} }
@@ -196,7 +234,8 @@ function saveLikes(){ try{ localStorage.setItem(LKEY, JSON.stringify(liked)); }c
 const slidesEl=document.getElementById("slides"), pillsEl=document.getElementById("pills");
 document.getElementById("restoName").textContent=RESTAURANTE.nome;
 document.getElementById("restoMini").textContent=RESTAURANTE.nome;
-if(RESTAURANTE.logo){ const rl=document.getElementById("restoLogo"); if(rl) rl.src=RESTAURANTE.logo; }
+if(RESTAURANTE.logo){ const rl=document.getElementById("restoLogo"); if(rl) rl.src=RESTAURANTE.logo; document.getElementById("splLogo").src=RESTAURANTE.logo; }
+document.getElementById("splName").textContent=RESTAURANTE.nome;
 document.getElementById("restoMeta").innerHTML=[RESTAURANTE.endereco,RESTAURANTE.horario].filter(Boolean).join("<br>");
 const ig=RESTAURANTE.instagram||""; const igl=document.getElementById("igLink");
 if(ig){ igl.href="https://instagram.com/"+ig; document.getElementById("igName").textContent="@"+ig; } else igl.style.display="none";
@@ -213,7 +252,7 @@ RESTAURANTE.categorias.forEach((cat,ci)=>{
     const poster = p.video
       ? `<video src="${vsrc}" data-v="${p.video}" muted loop playsinline webkit-playsinline preload="metadata"></video><div class="grain"></div>`
       : `<div class="ph" style="--accent:${p.accent||''}"></div><div class="mono">${initials(p.nome)}</div><div class="grain"></div><div class="previa"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><small>prévia do vídeo</small></div>`;
-    const art=document.createElement("article"); art.className="slide"; art.dataset.cat=cat.nome;
+    const art=document.createElement("article"); art.className="slide"; art.dataset.cat=cat.nome; art.dataset.nome=p.nome;
     art.innerHTML=`
       <div class="poster">${poster}</div>
       <div class="rail">
@@ -225,10 +264,10 @@ RESTAURANTE.categorias.forEach((cat,ci)=>{
           <b>Enviar</b></button>
       </div>
       <div class="info">
-        <span class="cat-badge ${cat.hot?'hot':''}">${cat.nome}</span>
+        <div class="tags"><span class="cat-badge ${cat.hot?'hot':''}">${cat.nome}</span>${p.top?'<span class="tag top">🔥 Mais pedido</span>':''}${p.chef?'<span class="tag chef">👨‍🍳 Sugestão do chef</span>':''}</div>
         <h2 class="pname">${p.nome}</h2>
         <div class="price"><b>${p.preco||''}</b>${p.de?`<s>${p.de}</s>`:''}</div>
-        <p class="desc clamp" onclick="this.classList.toggle('clamp')">${p.desc||''} <span class="more">ler mais</span></p>
+        <p class="desc clamp" onclick="this.classList.toggle('clamp');track('more',this.closest('.slide').dataset.nome)">${p.desc||''} <span class="more">ler mais</span></p>
       </div>`;
     slidesEl.appendChild(art);
   });
@@ -244,22 +283,35 @@ const io=new IntersectionObserver((es)=>{es.forEach(e=>{
   const v=e.target.querySelector("video");
   if(e.isIntersecting){
     const c=e.target.dataset.cat;
+    if(document.getElementById("mesa").classList.contains("hide") && !e.target._t0){ e.target._t0=Date.now(); track("view", e.target.dataset.nome); }
     document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("active",p.dataset.cat===c));
     if(v){ v.play().catch(()=>{}); }
-  } else if(v){ v.pause(); }
+  } else { if(e.target._t0){ track("time", e.target.dataset.nome, Date.now()-e.target._t0); e.target._t0=0; } if(v) v.pause(); }
 });},{root:slidesEl,threshold:.6});
 document.querySelectorAll(".slide").forEach(s=>io.observe(s));
 slidesEl.addEventListener("scroll",()=>{const h=document.getElementById("swHint");if(h)h.classList.add("gone");},{once:true});
 
-function entrar(){ document.getElementById("mesa").classList.add("hide"); const v=slidesEl.querySelector(".slide video"); if(v)v.play().catch(()=>{}); }
-function sair(){ document.getElementById("mesa").classList.remove("hide"); slidesEl.scrollTo({top:0}); }
-function toggleLike(btn){ const id=btn.dataset.id, base=+btn.dataset.base; const now=!liked[id];
+let abrindo=false;
+function entrar(ev){
+  if(abrindo) return; abrindo=true;
+  const app=document.getElementById("app"), mesa=document.getElementById("mesa"), feed=document.getElementById("feed");
+  const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const b=(ev&&ev.currentTarget)||document.querySelector(".cta.primary"), ar=app.getBoundingClientRect(), br=b.getBoundingClientRect();
+  const cx=br.left+br.width/2-ar.left, cy=br.top+br.height/2-ar.top, R=Math.hypot(Math.max(cx,ar.width-cx),Math.max(cy,ar.height-cy));
+  const rp=document.createElement("div"); rp.className="ripple"; rp.style.cssText=`left:${cx-R}px;top:${cy-R}px;width:${R*2}px;height:${R*2}px`; app.appendChild(rp);
+  const v=slidesEl.querySelector(".slide video"); if(v){ try{v.currentTime=0;}catch(e){} v.play().catch(()=>{}); }
+  app.classList.add("opening"); track("open");
+  setTimeout(()=>{ mesa.classList.add("hide"); feed.classList.add("enter"); rp.remove(); const f=slidesEl.querySelector(".slide"); if(f&&!f._t0){ f._t0=Date.now(); track("view", f.dataset.nome); } }, fast?0:780);
+  setTimeout(()=>{ app.classList.remove("opening"); feed.classList.remove("enter"); abrindo=false; }, fast?50:1500);
+}
+function sair(){ const s0=[...document.querySelectorAll(".slide")].find(x=>x._t0); if(s0){ track("time",s0.dataset.nome,Date.now()-s0._t0); s0._t0=0; } document.getElementById("mesa").classList.remove("hide"); slidesEl.scrollTo({top:0}); }
+function toggleLike(btn){ const id=btn.dataset.id, base=+btn.dataset.base; const now=!liked[id]; track(now?"like":"unlike", btn.closest(".slide").dataset.nome);
   if(now)liked[id]=1; else delete liked[id]; saveLikes();
   btn.classList.toggle("liked",now); btn.querySelector(".cnt").textContent=base+(now?1:0);
   const ic=btn.querySelector(".ic"); ic.classList.remove("pop"); void ic.offsetWidth; ic.classList.add("pop"); }
 
 let shareName="";
-function openSheet(n){ shareName=n; document.getElementById("shareQuote").textContent=shareText(n); document.getElementById("sheetBg").classList.add("open"); }
+function openSheet(n){ shareName=n; track("share", n); document.getElementById("shareQuote").textContent=shareText(n); document.getElementById("sheetBg").classList.add("open"); }
 function closeSheet(){ document.getElementById("sheetBg").classList.remove("open"); }
 function shareText(n){ return `Fui ao ${RESTAURANTE.nome} e provei "${n}" 😋 Olha o cardápio em vídeo no StayMenu:`; }
 async function doShare(){ const d={title:"StayMenu · "+RESTAURANTE.nome,text:shareText(shareName),url:location.href};
@@ -271,6 +323,7 @@ function fb(t){ const ta=document.createElement("textarea"); ta.value=t; ta.styl
 let tt; function toast(m){ const e=document.getElementById("toast"); e.textContent=m; e.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("show"),2600); }
 function initials(s){ return s.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(); }
 function cssq(s){ return s.replace(/"/g,'\\"'); }
+document.addEventListener("visibilitychange",()=>{ const s0=[...document.querySelectorAll(".slide")].find(x=>x._t0); if(!s0) return; if(document.hidden){ track("time",s0.dataset.nome,Date.now()-s0._t0); s0._t0=0; } });
 </script>
 </body>
 </html>
