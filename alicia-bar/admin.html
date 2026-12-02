@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayMenu — Painel do lojista</title>
+<style>
+  :root{--navy:#0f1e3d;--teal:#00b8a9;--teal-d:#0a7d75;--ink:#17263f;--muted:#5b6b85;--line:#e4e8f0;--bg:#f4f6fb;--radius:12px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{height:26px}
+  header .title{font-weight:600;font-size:15px}
+  header .title small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  header .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff}
+  .btn.ghost{background:#eef1f7;color:var(--ink)}
+  .btn.sm{padding:7px 10px;font-size:12px}
+  .btn.danger{background:#fdECEC;color:#b4242b}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+  .note{background:#eafaf7;border:1px solid #bfeae3;color:#0c5a50;border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+  .card h3{margin:0 0 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+  input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff}
+  input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+  textarea{resize:vertical;min-height:52px}
+  .field{margin-bottom:10px}
+  .cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .cat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fafbfe;border-bottom:1px solid var(--line)}
+  .cat-head input{font-weight:600}
+  .prato{padding:14px;border-bottom:1px solid var(--line)}
+  .prato:last-child{border-bottom:none}
+  .prato-top{display:flex;gap:10px;align-items:flex-start}
+  .prato-top .nm{flex:1}
+  .prato-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .vid{margin-top:10px;background:#f7f9fd;border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .vid .vrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .vid video{width:70px;height:120px;object-fit:cover;border-radius:8px;background:#000}
+  .vid .vinfo{font-size:12px;color:var(--muted);flex:1;min-width:140px}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#eef1f7;color:var(--muted)}
+  .tag.ok{background:#e4f7f2;color:#0c5a50}
+  .tag.warn{background:#fff3e0;color:#9a5b00}
+  .add{display:block;width:100%;text-align:center;background:#f0f3f9;border:1px dashed #cdd5e4;border-radius:10px;padding:11px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;margin-top:4px}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;z-index:5}
+  .foot .btn{min-width:150px;justify-content:center}
+  .iconbtn{border:none;background:none;cursor:pointer;color:#b4242b;padding:6px;border-radius:8px}
+  .iconbtn:hover{background:#fdECEC}
+  .saved{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(14px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
+  .saved.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/staymenu-logo.png" alt="StayMenu">
+  <div class="title">Painel do lojista<small id="hName">Alicia Bar Restaurante</small></div>
+  <div class="actions">
+    <button class="btn ghost sm" onclick="preview()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Pré-visualizar</button>
+    <button class="btn ghost sm" onclick="exportJSON()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Exportar</button>
+    <button class="btn primary sm" onclick="save()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Salvar</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="note">
+    <b>Como funciona:</b> aqui você edita o cardápio, os preços e anexa os vídeos dos pratos. Clique em <b>Salvar</b> e depois em <b>Pré-visualizar</b> pra ver como o cliente vê na mesa.<br>
+    📹 <b>Vídeos:</b> o arquivo que você anexa fica <u>só neste aparelho</u>, pra teste. Pra o vídeo aparecer de verdade pro cliente (em qualquer celular), a gente publica ele pela StayPulse. Se você já tem o vídeo num link (mp4), cole no campo "link do vídeo" e ele vale pra todos.
+  </div>
+
+  <div class="card">
+    <h3>Dados do restaurante</h3>
+    <div class="grid2">
+      <div class="field"><label>Nome</label><input data-r="nome"></div>
+      <div class="field"><label>Instagram (sem @)</label><input data-r="instagram"></div>
+      <div class="field"><label>Endereço</label><input data-r="endereco"></div>
+      <div class="field"><label>Horário</label><input data-r="horario"></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:14px;margin:0 0 10px;color:var(--muted)">Cardápio</h3>
+  <div id="cats"></div>
+  <button class="add" onclick="addCat()">+ Adicionar categoria</button>
+</div>
+
+<div class="foot">
+  <button class="btn ghost" onclick="exportJSON()">Exportar cardápio (JSON)</button>
+  <button class="btn primary" onclick="save()">Salvar alterações</button>
+</div>
+<div class="saved" id="saved">Salvo ✓</div>
+
+<script>
+const DEFAULT = {
+  nome:"Alicia Bar Restaurante", instagram:"aliciabarrestaurante",
+  endereco:"Rua Domingos de Morais, 556", horario:"Todos os dias · 06h às 22h",
+  categorias:[
+    { nome:"Espetinhos", hot:true, pratos:[
+      {nome:"Espetinho de Carne",preco:"R$ 18,90",de:"",desc:"Espetinho de carne na brasa. Acompanha vinagrete, farofa e pão.",video:"assets/video-espetinho.mp4"},
+      {nome:"Espetinho Misto",preco:"R$ 18,90",de:"",desc:"Mix de carnes na brasa. Acompanha vinagrete, farofa e pão.",video:""},
+      {nome:"Espetinho de Frango",preco:"R$ 14,90",de:"",desc:"Frango suculento na brasa.",video:""},
+      {nome:"Espetinho de Calabresa",preco:"R$ 14,90",de:"",desc:"Calabresa defumada na brasa.",video:""},
+      {nome:"Espetinho de Coração",preco:"R$ 15,90",de:"",desc:"Coração temperado na brasa.",video:""},
+      {nome:"Espetinho de Tulipa",preco:"R$ 15,90",de:"",desc:"Tulipa de frango na brasa.",video:""},
+      {nome:"Pão de Alho",preco:"R$ 14,90",de:"",desc:"Pão de alho grelhado, dourado e crocante.",video:""},
+      {nome:"Espetinho de Costela",preco:"R$ 17,90",de:"",desc:"Costela macia na brasa.",video:""},
+      {nome:"Espetinho de Kafta",preco:"R$ 14,90",de:"",desc:"Kafta temperada na brasa.",video:""},
+      {nome:"Espetinho de Calabresa Apimentada",preco:"R$ 14,90",de:"",desc:"Calabresa apimentada na brasa.",video:""},
+    ]},
+    { nome:"Combos e Porções", pratos:[
+      {nome:"Chapa de Espetinho",preco:"R$ 99,90",de:"",desc:"2 carne, 2 linguiça, 2 frango e 1 coração.",video:""},
+      {nome:"Porção Mix Alicia",preco:"R$ 95,90",de:"",desc:"Contra filé, frango, calabresa, bacon e fritas.",video:""},
+      {nome:"Top Burguer Alicia Combo",preco:"R$ 49,90",de:"",desc:"Hambúrguer 180g, cheddar, bacon, salada, queijo, fritas e Coca-Cola KS.",video:"assets/video-burguer.mp4"},
+      {nome:"Camarão Empanado",preco:"R$ 84,90",de:"",desc:"Camarão empanado crocante com molho da casa.",video:""},
+    ]},
+    { nome:"Bebidas", pratos:[ {nome:"Chopp Brahma",preco:"R$ 11,90",de:"",desc:"Chopp Brahma gelado, puxado na hora.",video:""} ]},
+    { nome:"Drinks", pratos:[ {nome:"Gim Tropical Alicia",preco:"R$ 39,90",de:"",desc:"Gin Bombay, Red Bull tropical, limão siciliano, maracujá e espuma de limão siciliano.",video:""} ]},
+  ]
+};
+
+let M;
+try{ const s=JSON.parse(localStorage.getItem("sm_menu_alicia")||"null"); M = (s&&s.categorias)? s : JSON.parse(JSON.stringify(DEFAULT)); }
+catch(e){ M = JSON.parse(JSON.stringify(DEFAULT)); }
+
+function bindResto(){
+  document.querySelectorAll("[data-r]").forEach(inp=>{
+    inp.value = M[inp.dataset.r]||"";
+    inp.addEventListener("input",()=>{ M[inp.dataset.r]=inp.value; if(inp.dataset.r==="nome")document.getElementById("hName").textContent=inp.value; });
+  });
+}
+
+function render(){
+  const root=document.getElementById("cats"); root.innerHTML="";
+  M.categorias.forEach((cat,ci)=>{
+    const el=document.createElement("div"); el.className="cat";
+    el.innerHTML=`<div class="cat-head">
+        <input value="${esc(cat.nome)}" data-ci="${ci}" data-f="catnome" placeholder="Nome da categoria">
+        <button class="iconbtn" title="Apagar categoria" data-del-cat="${ci}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+      </div>
+      <div class="pratos"></div>
+      <button class="add" data-add-prato="${ci}">+ Adicionar prato</button>`;
+    const pr=el.querySelector(".pratos");
+    (cat.pratos||[]).forEach((p,pi)=>{
+      const hasVid=!!p.video, isLocal=hasVid && p.video.startsWith("blob:");
+      const d=document.createElement("div"); d.className="prato";
+      d.innerHTML=`
+        <div class="prato-top">
+          <div class="nm"><label>Prato</label><input value="${esc(p.nome)}" data-ci="${ci}" data-pi="${pi}" data-f="nome" placeholder="Nome do prato"></div>
+          <button class="iconbtn" title="Apagar prato" data-del-prato="${ci}:${pi}" style="margin-top:18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+        </div>
+        <div class="prato-row">
+          <div><label>Preço</label><input value="${esc(p.preco||'')}" data-ci="${ci}" data-pi="${pi}" data-f="preco" placeholder="R$ 0,00"></div>
+          <div><label>Preço antigo (opcional)</label><input value="${esc(p.de||'')}" data-ci="${ci}" data-pi="${pi}" data-f="de" placeholder="R$ 0,00"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label>Descrição</label><textarea data-ci="${ci}" data-pi="${pi}" data-f="desc" placeholder="Ingredientes, acompanhamentos...">${esc(p.desc||'')}</textarea></div>
+        <div class="vid">
+          <div class="vrow">
+            ${hasVid?`<video src="${p.video}" muted loop autoplay playsinline></video>`:''}
+            <div class="vinfo">
+              ${hasVid?(isLocal?'<span class="tag warn">vídeo só neste aparelho</span>':'<span class="tag ok">vídeo por link</span>'):'<span class="tag">sem vídeo</span>'}
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                <label class="btn ghost sm" style="cursor:pointer;margin:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 21h16"/></svg>
+                  Anexar vídeo
+                  <input type="file" accept="video/*" style="display:none" data-vid="${ci}:${pi}">
+                </label>
+                ${hasVid?`<button class="btn danger sm" data-vdel="${ci}:${pi}">Remover</button>`:''}
+              </div>
+              <label style="margin-top:8px">ou link do vídeo (mp4)</label>
+              <input value="${esc(isLocal?'':(p.video||''))}" data-ci="${ci}" data-pi="${pi}" data-f="video" placeholder="https://.../prato.mp4">
+            </div>
+          </div>
+        </div>`;
+      pr.appendChild(d);
+    });
+    root.appendChild(el);
+  });
+  attach();
+}
+
+function attach(){
+  document.querySelectorAll("#cats input[data-f], #cats textarea[data-f]").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      const f=inp.dataset.f;
+      if(f==="catnome"){ M.categorias[+inp.dataset.ci].nome=inp.value; return; }
+      M.categorias[+inp.dataset.ci].pratos[+inp.dataset.pi][f]=inp.value;
+    });
+  });
+  document.querySelectorAll("[data-del-cat]").forEach(b=>b.onclick=()=>{ if(confirm("Apagar esta categoria?")){ M.categorias.splice(+b.dataset.delCat,1); render(); }});
+  document.querySelectorAll("[data-del-prato]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.delProto?b.dataset.delProto.split(":"):b.dataset.delPrato.split(":"); M.categorias[+ci].pratos.splice(+pi,1); render(); });
+  document.querySelectorAll("[data-add-prato]").forEach(b=>b.onclick=()=>{ M.categorias[+b.dataset.addPrato].pratos.push({nome:"Novo prato",preco:"R$ 0,00",de:"",desc:"",video:""}); render(); });
+  document.querySelectorAll("[data-vid]").forEach(inp=>inp.addEventListener("change",e=>{
+    const [ci,pi]=inp.dataset.vid.split(":"); const f=e.target.files[0]; if(!f)return;
+    M.categorias[+ci].pratos[+pi].video=URL.createObjectURL(f); render();
+  }));
+  document.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.vdel.split(":"); M.categorias[+ci].pratos[+pi].video=""; render(); });
+}
+
+function addCat(){ M.categorias.push({nome:"Nova categoria",pratos:[{nome:"Novo prato",preco:"R$ 0,00",de:"",desc:"",video:""}]}); render(); window.scrollTo(0,document.body.scrollHeight); }
+
+function cleanForSave(){
+  const c=JSON.parse(JSON.stringify(M));
+  c.categorias.forEach(cat=>cat.pratos.forEach(p=>{ if(p.video&&p.video.startsWith("blob:")){} }));
+  return c;
+}
+function save(){
+  try{ localStorage.setItem("sm_menu_alicia", JSON.stringify(M)); showSaved("Salvo ✓"); }
+  catch(e){ showSaved("Erro ao salvar"); }
+}
+function exportJSON(){
+  const c=JSON.parse(JSON.stringify(M)); let locais=0;
+  c.categorias.forEach(cat=>cat.pratos.forEach(p=>{ if(p.video&&p.video.startsWith("blob:")){ p.video=""; locais++; } }));
+  const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="cardapio-alicia.json"; a.click();
+  showSaved(locais? ("Exportado ("+locais+" vídeo(s) local não vão no arquivo)") : "Exportado ✓");
+}
+function preview(){ save(); window.open("index.html","_blank"); }
+let st; function showSaved(t){ const e=document.getElementById("saved"); e.textContent=t; e.classList.add("show"); clearTimeout(st); st=setTimeout(()=>e.classList.remove("show"),2600); }
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+bindResto(); render();
+</script>
+</body>
+</html>
