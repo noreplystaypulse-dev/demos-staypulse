@@ -42,14 +42,9 @@
   .meta-row{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--faint);font-size:12.5px;margin-bottom:22px;flex-wrap:wrap}
   .meta-row .mi{display:inline-flex;align-items:center;gap:6px}
   .meta-row .divider{width:1px;height:14px;background:rgba(255,255,255,.18)}
-  .glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:18px;backdrop-filter:blur(10px)}
-  .help-card{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 16px;margin-bottom:16px;cursor:pointer;transition:border-color .2s}
-  .help-card:active{border-color:var(--teal)}
-  .help-ic{width:52px;height:52px;border-radius:14px;flex:none;background:rgba(0,184,169,.14);border:1px solid rgba(0,184,169,.3);display:grid;place-items:center;color:var(--teal-2)}
-  .help-card .tx{flex:1}
-  .help-title{font-size:16px;font-weight:600;margin-bottom:2px}
-  .help-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
-  .help-card .chev{color:var(--faint);flex:none}
+  .exp{margin:2px 0 20px}
+  .exp-title{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--teal-2);letter-spacing:.02em;margin-bottom:7px}
+  .exp-sub{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0 auto;max-width:300px}
   .cta{width:100%;border:none;border-radius:var(--radius);padding:17px;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;justify-content:center}
   .cta.primary{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:var(--navy);box-shadow:0 10px 26px rgba(0,184,169,.3)}
   .cta.primary:active{transform:scale(.98)}
@@ -181,10 +176,9 @@
       </h1>
       <div class="chips"><span class="chip">Mesa 01</span><span class="chip ok">Presença confirmada</span></div>
       <div class="meta-row" id="restoMeta"></div>
-      <div class="glass help-card" onclick="entrar(event)">
-        <div class="help-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L18 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-        <div class="tx"><div class="help-title">Como podemos ajudar?</div><div class="help-sub">Veja cada prato em vídeo antes de pedir — deslize como no seu feed.</div></div>
-        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <div class="exp">
+        <div class="exp-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10v12H4zM14 9l6-3v12l-6-3z"/></svg>Cardápio digital</div>
+        <p class="exp-sub">Tenha a experiência de ver seu prato em vídeo antes de pedir. Curta e compartilhe com seus amigos.</p>
       </div>
       <button class="cta primary" onclick="entrar(event)">
         <svg class="mn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
