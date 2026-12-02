@@ -151,7 +151,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         <span id="igName"></span>
       </a>
-      <a href="admin.html">Painel do lojista</a>
+      <a href="admin/">Painel do lojista</a>
     </div>
   </section>
 
@@ -164,7 +164,7 @@
       <div class="pills" id="pills"></div>
     </div>
     <div class="slides" id="slides"></div>
-    <div class="feedbrand">cardápio por <img src="assets/staymenu-logo.png" alt="StayMenu"> · <a href="admin.html">painel do lojista</a></div>
+    <div class="feedbrand">cardápio por <img src="assets/staymenu-logo.png" alt="StayMenu"> · <a href="admin/">painel do lojista</a></div>
   </main>
 
   <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
@@ -182,40 +182,12 @@
   <div id="toast"></div>
 </div>
 
+<script src="js/menu.js"></script>
 <script>
-const DEFAULT = {
-  nome:"Alicia Bar Restaurante", instagram:"aliciabarrestaurante", logo:"assets/alicia-logo.png",
-  endereco:"Rua Domingos de Morais, 556", horario:"Todos os dias · 06h às 22h",
-  categorias:[
-    { nome:"Espetinhos", hot:true, nota:"Acompanham vinagrete, farofa e pão.", pratos:[
-      { nome:"Espetinho de Carne", preco:"R$ 18,90", desc:"Espetinho de carne na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#5a2412,#190b06)", likes:214, video:"assets/video-espetinho.mp4" },
-      { nome:"Espetinho Misto", preco:"R$ 18,90", desc:"Mix de carnes na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#4e2110,#170a06)", likes:176 },
-      { nome:"Espetinho de Frango", preco:"R$ 14,90", desc:"Frango suculento na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#6a5014,#1c1507)", likes:158 },
-      { nome:"Espetinho de Calabresa", preco:"R$ 14,90", desc:"Calabresa defumada na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#5a2016,#180808)", likes:149 },
-      { nome:"Espetinho de Coração", preco:"R$ 15,90", desc:"Coração temperado na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#4a1510,#160707)", likes:132 },
-      { nome:"Espetinho de Tulipa", preco:"R$ 15,90", desc:"Tulipa de frango na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#5e4512,#1a1306)", likes:121 },
-      { nome:"Pão de Alho", preco:"R$ 14,90", desc:"Pão de alho grelhado, dourado e crocante.", accent:"linear-gradient(160deg,#6a5a1e,#1e1808)", likes:118 },
-      { nome:"Espetinho de Costela", preco:"R$ 17,90", desc:"Costela macia na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#512013,#170807)", likes:140 },
-      { nome:"Espetinho de Kafta", preco:"R$ 14,90", desc:"Kafta temperada na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#55281a,#180a07)", likes:109 },
-      { nome:"Espetinho de Calabresa Apimentada", preco:"R$ 14,90", desc:"Calabresa apimentada na brasa. Acompanha vinagrete, farofa e pão.", accent:"linear-gradient(160deg,#601a14,#1a0706)", likes:127 },
-    ]},
-    { nome:"Combos e Porções", pratos:[
-      { nome:"Chapa de Espetinho", preco:"R$ 99,90", desc:"2 carne, 2 linguiça, 2 frango e 1 coração. Pra dividir na mesa.", accent:"linear-gradient(160deg,#5a2a12,#180b06)", likes:98 },
-      { nome:"Porção Mix Alicia", preco:"R$ 95,90", desc:"Contra filé, frango, calabresa, bacon e fritas.", accent:"linear-gradient(160deg,#5a3a12,#191206)", likes:112 },
-      { nome:"Top Burguer Alicia Combo", preco:"R$ 49,90", desc:"Hambúrguer 180g, cheddar, bacon, salada, queijo, fritas e Coca-Cola KS.", accent:"linear-gradient(160deg,#4a2a12,#150b06)", likes:187, video:"assets/video-burguer.mp4" },
-      { nome:"Camarão Empanado", preco:"R$ 84,90", desc:"Camarão empanado crocante com molho da casa.", accent:"linear-gradient(160deg,#6a4a14,#1c1406)", likes:103 },
-    ]},
-    { nome:"Bebidas", pratos:[
-      { nome:"Chopp Brahma", preco:"R$ 11,90", desc:"Chopp Brahma gelado, puxado na hora.", accent:"linear-gradient(160deg,#8a6a10,#2a2006)", likes:94 },
-    ]},
-    { nome:"Drinks", pratos:[
-      { nome:"Gim Tropical Alicia", preco:"R$ 39,90", desc:"Gin Bombay, Red Bull tropical, limão siciliano, maracujá e espuma de limão siciliano.", accent:"linear-gradient(160deg,#166a4a,#06241a)", likes:131 },
-    ]},
-  ]
-};
+const DEFAULT = AliciaMenu.DEFAULT;
 
 let RESTAURANTE = DEFAULT;
-try{ const o = JSON.parse(localStorage.getItem("sm_menu_alicia")||"null"); if(o && o.categorias) RESTAURANTE = o; }catch(e){}
+RESTAURANTE = AliciaMenu.load();
 
 const LKEY="sm_likes_alicia"; let liked={};
 try{ liked = JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch(e){ liked={}; }
@@ -237,8 +209,9 @@ RESTAURANTE.categorias.forEach((cat,ci)=>{
   pillsEl.appendChild(pill);
   (cat.pratos||[]).forEach(p=>{
     const id="p"+(idc++); const isL=!!liked[id]; const base=p.likes||0; const count=base+(isL?1:0);
+    const vsrc = p.video && !p.video.startsWith("idb:") && !p.video.startsWith("blob:") ? p.video : "";
     const poster = p.video
-      ? `<video src="${p.video}" muted loop playsinline webkit-playsinline preload="metadata"></video><div class="grain"></div>`
+      ? `<video src="${vsrc}" data-v="${p.video}" muted loop playsinline webkit-playsinline preload="metadata"></video><div class="grain"></div>`
       : `<div class="ph" style="--accent:${p.accent||''}"></div><div class="mono">${initials(p.nome)}</div><div class="grain"></div><div class="previa"><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><small>prévia do vídeo</small></div>`;
     const art=document.createElement("article"); art.className="slide"; art.dataset.cat=cat.nome;
     art.innerHTML=`
@@ -261,6 +234,7 @@ RESTAURANTE.categorias.forEach((cat,ci)=>{
   });
 });
 
+document.querySelectorAll("video[data-v^='idb:']").forEach(v=>AliciaMenu.videoUrl(v.dataset.v).then(u=>{ if(u){ v.src=u; } }));
 const first=slidesEl.querySelector(".slide");
 if(first){ const h=document.createElement("div"); h.className="hint"; h.id="swHint";
   h.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>deslize para o próximo prato`;

@@ -46,6 +46,7 @@
   .add{display:block;width:100%;text-align:center;background:#f0f3f9;border:1px dashed #cdd5e4;border-radius:10px;padding:11px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;margin-top:4px}
   .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;z-index:5}
   .foot .btn{min-width:150px;justify-content:center}
+  @media(max-width:600px){.foot{gap:6px;padding:10px}.foot .btn{min-width:0;flex:1;font-size:12px;padding:10px 6px}}
   .iconbtn{border:none;background:none;cursor:pointer;color:#b4242b;padding:6px;border-radius:8px}
   .iconbtn:hover{background:#fdECEC}
   .saved{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(14px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
@@ -54,7 +55,7 @@
 </head>
 <body>
 <header>
-  <img src="assets/staymenu-logo.png" alt="StayMenu">
+  <img src="../assets/staymenu-logo.png" alt="StayMenu">
   <div class="title">Painel do lojista<small id="hName">Alicia Bar Restaurante</small></div>
   <div class="actions">
     <button class="btn ghost sm" onclick="preview()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Pré-visualizar</button>
@@ -66,7 +67,7 @@
 <div class="wrap">
   <div class="note">
     <b>Como funciona:</b> aqui você edita o cardápio, os preços e anexa os vídeos dos pratos. Clique em <b>Salvar</b> e depois em <b>Pré-visualizar</b> pra ver como o cliente vê na mesa.<br>
-    📹 <b>Vídeos:</b> o arquivo que você anexa fica <u>só neste aparelho</u>, pra teste. Pra o vídeo aparecer de verdade pro cliente (em qualquer celular), a gente publica ele pela StayPulse. Se você já tem o vídeo num link (mp4), cole no campo "link do vídeo" e ele vale pra todos.
+    📹 <b>Vídeos:</b> cada prato já vem com um vídeo demonstrativo. O arquivo que você anexa fica <u>salvo neste aparelho</u>, pra teste. Pra o vídeo aparecer de verdade pro cliente (em qualquer celular), a gente publica ele pela StayPulse. Se você já tem o vídeo num link (mp4), cole no campo "link do vídeo" e ele vale pra todos.
   </div>
 
   <div class="card">
@@ -85,42 +86,16 @@
 </div>
 
 <div class="foot">
+  <button class="btn ghost" onclick="resetDemo()">Restaurar demonstração</button>
   <button class="btn ghost" onclick="exportJSON()">Exportar cardápio (JSON)</button>
   <button class="btn primary" onclick="save()">Salvar alterações</button>
 </div>
 <div class="saved" id="saved">Salvo ✓</div>
 
+<script src="../js/menu.js"></script>
 <script>
-const DEFAULT = {
-  nome:"Alicia Bar Restaurante", instagram:"aliciabarrestaurante",
-  endereco:"Rua Domingos de Morais, 556", horario:"Todos os dias · 06h às 22h",
-  categorias:[
-    { nome:"Espetinhos", hot:true, pratos:[
-      {nome:"Espetinho de Carne",preco:"R$ 18,90",de:"",desc:"Espetinho de carne na brasa. Acompanha vinagrete, farofa e pão.",video:"assets/video-espetinho.mp4"},
-      {nome:"Espetinho Misto",preco:"R$ 18,90",de:"",desc:"Mix de carnes na brasa. Acompanha vinagrete, farofa e pão.",video:""},
-      {nome:"Espetinho de Frango",preco:"R$ 14,90",de:"",desc:"Frango suculento na brasa.",video:""},
-      {nome:"Espetinho de Calabresa",preco:"R$ 14,90",de:"",desc:"Calabresa defumada na brasa.",video:""},
-      {nome:"Espetinho de Coração",preco:"R$ 15,90",de:"",desc:"Coração temperado na brasa.",video:""},
-      {nome:"Espetinho de Tulipa",preco:"R$ 15,90",de:"",desc:"Tulipa de frango na brasa.",video:""},
-      {nome:"Pão de Alho",preco:"R$ 14,90",de:"",desc:"Pão de alho grelhado, dourado e crocante.",video:""},
-      {nome:"Espetinho de Costela",preco:"R$ 17,90",de:"",desc:"Costela macia na brasa.",video:""},
-      {nome:"Espetinho de Kafta",preco:"R$ 14,90",de:"",desc:"Kafta temperada na brasa.",video:""},
-      {nome:"Espetinho de Calabresa Apimentada",preco:"R$ 14,90",de:"",desc:"Calabresa apimentada na brasa.",video:""},
-    ]},
-    { nome:"Combos e Porções", pratos:[
-      {nome:"Chapa de Espetinho",preco:"R$ 99,90",de:"",desc:"2 carne, 2 linguiça, 2 frango e 1 coração.",video:""},
-      {nome:"Porção Mix Alicia",preco:"R$ 95,90",de:"",desc:"Contra filé, frango, calabresa, bacon e fritas.",video:""},
-      {nome:"Top Burguer Alicia Combo",preco:"R$ 49,90",de:"",desc:"Hambúrguer 180g, cheddar, bacon, salada, queijo, fritas e Coca-Cola KS.",video:"assets/video-burguer.mp4"},
-      {nome:"Camarão Empanado",preco:"R$ 84,90",de:"",desc:"Camarão empanado crocante com molho da casa.",video:""},
-    ]},
-    { nome:"Bebidas", pratos:[ {nome:"Chopp Brahma",preco:"R$ 11,90",de:"",desc:"Chopp Brahma gelado, puxado na hora.",video:""} ]},
-    { nome:"Drinks", pratos:[ {nome:"Gim Tropical Alicia",preco:"R$ 39,90",de:"",desc:"Gin Bombay, Red Bull tropical, limão siciliano, maracujá e espuma de limão siciliano.",video:""} ]},
-  ]
-};
 
-let M;
-try{ const s=JSON.parse(localStorage.getItem("sm_menu_alicia")||"null"); M = (s&&s.categorias)? s : JSON.parse(JSON.stringify(DEFAULT)); }
-catch(e){ M = JSON.parse(JSON.stringify(DEFAULT)); }
+let M = AliciaMenu.load();
 
 function bindResto(){
   document.querySelectorAll("[data-r]").forEach(inp=>{
@@ -141,7 +116,7 @@ function render(){
       <button class="add" data-add-prato="${ci}">+ Adicionar prato</button>`;
     const pr=el.querySelector(".pratos");
     (cat.pratos||[]).forEach((p,pi)=>{
-      const hasVid=!!p.video, isLocal=hasVid && p.video.startsWith("blob:");
+      const hasVid=!!p.video, isLocal=hasVid && /^(idb|blob):/.test(p.video), isDemo=hasVid && p.video.startsWith("assets/");
       const d=document.createElement("div"); d.className="prato";
       d.innerHTML=`
         <div class="prato-top">
@@ -155,9 +130,9 @@ function render(){
         <div class="field" style="margin-top:10px"><label>Descrição</label><textarea data-ci="${ci}" data-pi="${pi}" data-f="desc" placeholder="Ingredientes, acompanhamentos...">${esc(p.desc||'')}</textarea></div>
         <div class="vid">
           <div class="vrow">
-            ${hasVid?`<video src="${p.video}" muted loop autoplay playsinline></video>`:''}
+            ${hasVid?`<video src="${isLocal?'':(isDemo?'../'+p.video:p.video)}" data-v="${esc(p.video)}" muted loop autoplay playsinline></video>`:''}
             <div class="vinfo">
-              ${hasVid?(isLocal?'<span class="tag warn">vídeo só neste aparelho</span>':'<span class="tag ok">vídeo por link</span>'):'<span class="tag">sem vídeo</span>'}
+              ${hasVid?(isLocal?'<span class="tag warn">vídeo só neste aparelho</span>':isDemo?'<span class="tag ok">vídeo demonstrativo</span>':'<span class="tag ok">vídeo por link</span>'):'<span class="tag">sem vídeo</span>'}
               <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
                 <label class="btn ghost sm" style="cursor:pointer;margin:0">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 21h16"/></svg>
@@ -167,7 +142,7 @@ function render(){
                 ${hasVid?`<button class="btn danger sm" data-vdel="${ci}:${pi}">Remover</button>`:''}
               </div>
               <label style="margin-top:8px">ou link do vídeo (mp4)</label>
-              <input value="${esc(isLocal?'':(p.video||''))}" data-ci="${ci}" data-pi="${pi}" data-f="video" placeholder="https://.../prato.mp4">
+              <input value="${esc(isLocal||isDemo?'':(p.video||''))}" data-ci="${ci}" data-pi="${pi}" data-f="video" placeholder="https://.../prato.mp4">
             </div>
           </div>
         </div>`;
@@ -176,6 +151,7 @@ function render(){
     root.appendChild(el);
   });
   attach();
+  root.querySelectorAll("video[data-v^='idb:']").forEach(v=>AliciaMenu.videoUrl(v.dataset.v).then(u=>{ if(u) v.src=u; }));
 }
 
 function attach(){
@@ -187,13 +163,15 @@ function attach(){
     });
   });
   document.querySelectorAll("[data-del-cat]").forEach(b=>b.onclick=()=>{ if(confirm("Apagar esta categoria?")){ M.categorias.splice(+b.dataset.delCat,1); render(); }});
-  document.querySelectorAll("[data-del-prato]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.delProto?b.dataset.delProto.split(":"):b.dataset.delPrato.split(":"); M.categorias[+ci].pratos.splice(+pi,1); render(); });
+  document.querySelectorAll("[data-del-prato]").forEach(b=>b.onclick=()=>{ if(!confirm("Apagar este prato?"))return; const [ci,pi]=b.dataset.delPrato.split(":"); M.categorias[+ci].pratos.splice(+pi,1); render(); });
   document.querySelectorAll("[data-add-prato]").forEach(b=>b.onclick=()=>{ M.categorias[+b.dataset.addPrato].pratos.push({nome:"Novo prato",preco:"R$ 0,00",de:"",desc:"",video:""}); render(); });
   document.querySelectorAll("[data-vid]").forEach(inp=>inp.addEventListener("change",e=>{
     const [ci,pi]=inp.dataset.vid.split(":"); const f=e.target.files[0]; if(!f)return;
-    M.categorias[+ci].pratos[+pi].video=URL.createObjectURL(f); render();
+    if(f.size>60*1024*1024){ showSaved("Vídeo muito grande (máx. 60 MB)"); return; }
+    showSaved("Enviando vídeo…");
+    AliciaMenu.putVideo(f).then(id=>{ M.categorias[+ci].pratos[+pi].video=id; render(); save(); }).catch(()=>showSaved("Não foi possível guardar o vídeo neste aparelho"));
   }));
-  document.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.vdel.split(":"); M.categorias[+ci].pratos[+pi].video=""; render(); });
+  document.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=()=>{ const [ci,pi]=b.dataset.vdel.split(":"); M.categorias[+ci].pratos[+pi].video=""; render(); save(); });
 }
 
 function addCat(){ M.categorias.push({nome:"Nova categoria",pratos:[{nome:"Novo prato",preco:"R$ 0,00",de:"",desc:"",video:""}]}); render(); window.scrollTo(0,document.body.scrollHeight); }
@@ -204,20 +182,23 @@ function cleanForSave(){
   return c;
 }
 function save(){
-  try{ localStorage.setItem("sm_menu_alicia", JSON.stringify(M)); showSaved("Salvo ✓"); }
+  try{ AliciaMenu.save(M); showSaved("Salvo ✓ · já aparece no cardápio"); }
   catch(e){ showSaved("Erro ao salvar"); }
 }
+function resetDemo(){ if(!confirm("Voltar o cardápio de demonstração original neste aparelho?"))return; AliciaMenu.reset(); M=AliciaMenu.load(); let auto; document.addEventListener("input",()=>{ clearTimeout(auto); auto=setTimeout(save,900); });
+bindResto(); render(); showSaved("Demonstração restaurada"); }
 function exportJSON(){
   const c=JSON.parse(JSON.stringify(M)); let locais=0;
-  c.categorias.forEach(cat=>cat.pratos.forEach(p=>{ if(p.video&&p.video.startsWith("blob:")){ p.video=""; locais++; } }));
+  c.categorias.forEach(cat=>cat.pratos.forEach(p=>{ if(p.video&&/^(idb|blob):/.test(p.video)){ p.video=""; locais++; } }));
   const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="cardapio-alicia.json"; a.click();
   showSaved(locais? ("Exportado ("+locais+" vídeo(s) local não vão no arquivo)") : "Exportado ✓");
 }
-function preview(){ save(); window.open("index.html","_blank"); }
+function preview(){ save(); window.open("../","_blank"); }
 let st; function showSaved(t){ const e=document.getElementById("saved"); e.textContent=t; e.classList.add("show"); clearTimeout(st); st=setTimeout(()=>e.classList.remove("show"),2600); }
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+let auto; document.addEventListener("input",()=>{ clearTimeout(auto); auto=setTimeout(save,900); });
 bindResto(); render();
 </script>
 </body>
