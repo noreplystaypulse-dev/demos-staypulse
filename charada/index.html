@@ -100,7 +100,7 @@ header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,var(--
 .stats small{color:var(--muted);font-size:.8rem}
 .tv{position:relative;background:#111;border:6px solid #000;border-radius:26px;padding:16px 16px 46px;box-shadow:0 14px 0 #000,0 30px 60px rgba(0,0,0,.4);transform:rotate(1.5deg)}
 .tv .scr{border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative;background:#222}
-.tv .scr img{width:100%;height:100%;object-fit:cover}
+.tv .scr img,.tv .scr video{width:100%;height:100%;object-fit:cover;display:block}
 .tv .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px);pointer-events:none}
 .tv .ctl{position:absolute;left:24px;right:24px;bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .tv .ctl i{width:12px;height:12px;border-radius:50%;background:#EA1D2C;display:inline-block;box-shadow:18px 0 0 #2FA84F,36px 0 0 #1D6AE5}
@@ -301,7 +301,7 @@ footer small a{color:#22D3EE}
       </div>
     </div>
     <div class="rv">
-      <div class="tv"><div class="scr"><img src="img/fachada.jpg" alt="Fachada do Charada Burguer na Vila Maria"></div><div class="ctl"><i></i><span class="px">CHARADA TV</span></div></div>
+      <div class="tv"><div class="scr"><video src="img/charada-tv.mp4" poster="img/charada-tv.webp" autoplay muted loop playsinline preload="auto" aria-label="Vídeo do Charada Burguer"></video></div><div class="ctl"><i></i><span class="px">CHARADA TV</span></div></div>
     </div>
   </div>
   <div class="pipes"><div class="pipe" style="height:90px"><div class="lip"></div><div class="body" style="height:64px"></div></div><div class="pipe" style="height:140px"><div class="lip"></div><div class="body" style="height:114px"></div></div></div>
