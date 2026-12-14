@@ -350,6 +350,16 @@ footer{background:#090807;border-top:1px solid var(--line);padding:60px 0 30px}
   #intro{display:none}
   .marq div{animation:mq 60s linear infinite!important}
 }
+
+/* vídeo "Servido à mesa" */
+.cine{padding-top:0;margin-top:-40px}
+.cine-head{text-align:center}
+.cine-frame{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 80px -30px rgba(196,160,72,.25)}
+.cine-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.cine-frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(230,203,131,.4);pointer-events:none;z-index:1}
+.cine-frame::before{z-index:3}
+.cine-cap{text-align:center;color:var(--mut);margin:1.4rem auto 0;max-width:560px;font-size:1rem}
+@media(max-width:700px){.cine-frame{aspect-ratio:4/3}.cine-frame::after{inset:8px}}
 </style>
 </head>
 <body>
@@ -425,6 +435,19 @@ footer{background:#090807;border-top:1px solid var(--line);padding:60px 0 30px}
         <p>Para evitar o desperdício, não enviamos todos os pratos diretamente para a mesa. Viu algo nas nossas fotos e quer experimentar? É só pedir aos nossos garçons.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="s cine">
+  <div class="wrap">
+    <div class="cine-head">
+      <span class="kick" data-r="up">Direto da cozinha</span>
+      <h2 class="t split" data-split><span class="script">Servido</span>à mesa</h2>
+    </div>
+    <figure class="cine-frame" data-r="clip">
+      <video id="cineVid" src="img/f/servido-a-mesa.mp4" poster="img/f/servido-a-mesa.webp" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Mesa do Nakê com pratos do rodízio sendo servidos"></video>
+    </figure>
+    <p class="cine-cap" data-r="up">Sashimis, carpaccios e criações da casa chegando à mesa, à vontade no rodízio.</p>
   </div>
 </section>
 
@@ -716,6 +739,10 @@ if (!reduce && matchMedia('(hover:hover)').matches) document.querySelectorAll('.
   b.addEventListener('mouseleave', () => { b.style.transform = ''; });
 });
 })();
+
+/* vídeo "Servido à mesa": toca sem som só quando aparece */
+const cineVid = document.getElementById('cineVid');
+if (cineVid) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? cineVid.play().catch(() => {}) : cineVid.pause()), {threshold: .35}).observe(cineVid);
 </script>
 </body>
 </html>
