@@ -6,9 +6,9 @@
   const KEY = 'studiomary-demo-v1';
 
   const CONFIG = {
-    whatsapp: '',                       // ← WhatsApp do studio (ex.: 5511999999999). Vazio = StayPulse (demo)
+    whatsapp: '5511913347547',          // WhatsApp do Studio Mary. Vazio = StayPulse (demo)
     whatsappDemo: '5511975387719',
-    instagram: '',                      // ← link do Instagram do studio (vazio = esconde o link)
+    instagram: 'https://www.instagram.com/studio__maryyy_/',
     endereco: 'São Paulo - SP',         // ← endereço completo do studio (confirmar com a Mary)
     profissional: 'Mary',
     // dia da semana (0 = domingo) → [abre, fecha]. Confirmar com a Mary.
