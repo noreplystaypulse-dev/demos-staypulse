@@ -213,6 +213,21 @@ footer small a{color:#22D3EE;text-decoration:none}
 .badge-sp{position:fixed;left:18px;bottom:18px;z-index:60;background:#0F172A;color:#fff;border:1px solid #22D3EE;border-radius:999px;padding:.5rem .9rem;font-size:.75rem;text-decoration:none}
 .badge-sp b{color:#22D3EE}
 @media(max-width:600px){.badge-sp{display:none}}
+/* frase da Mary */
+.verso{position:relative;padding:70px 0 90px;text-align:center;overflow:hidden}
+.verso .card{position:relative;max-width:860px;margin:0 auto;padding:64px 40px 56px;border-radius:40px;
+  background:radial-gradient(420px 220px at 18% 20%,rgba(233,184,192,.42),transparent 70%),radial-gradient(380px 220px at 85% 85%,rgba(215,169,130,.28),transparent 70%),#FFFDFB;
+  border:1px solid var(--line);box-shadow:0 30px 70px -35px rgba(120,80,70,.35)}
+.verso .card::before{content:"";position:absolute;inset:10px;border-radius:32px;border:1px solid rgba(201,160,106,.25);pointer-events:none}
+.verso .q{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-family:var(--cinzel);font-size:7rem;line-height:1;color:var(--rose);opacity:.7}
+.verso blockquote{margin:0;font-family:var(--script);font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.25;color:var(--ink)}
+.verso blockquote em{font-style:normal;background:linear-gradient(135deg,#B98A55,#D7A982 50%,#C2788A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.verso .sp{display:inline-block;color:var(--gold);animation:twk 2.6s ease-in-out infinite}
+.verso .sp.b{animation-delay:1.3s;font-size:.7em}
+@keyframes twk{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.verso .rl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px;font-family:Montserrat,sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.verso .rl::before,.verso .rl::after{content:"";width:48px;height:1px;background:var(--gold)}
+@media(max-width:600px){.verso{padding:40px 0 60px}.verso .card{padding:52px 22px 40px;border-radius:30px}.verso .card::before{border-radius:22px}.verso .q{font-size:5rem}}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -261,6 +276,16 @@ footer small a{color:#22D3EE;text-decoration:none}
       <svg class="leaf a" viewBox="0 0 200 80" aria-hidden="true"><path d="M5 60C55 20 120 10 195 25" stroke="#E9B8C0" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/><path d="M10 58C60 25 125 16 192 30" stroke="#C9A06A" stroke-width="1.6" fill="none"/></svg>
       <svg class="leaf b" viewBox="0 0 200 80" aria-hidden="true"><path d="M5 60C55 20 120 10 195 25" stroke="#E9B8C0" stroke-width="12" fill="none" stroke-linecap="round" opacity=".5"/><path d="M10 58C60 25 125 16 192 30" stroke="#C9A06A" stroke-width="1.4" fill="none"/></svg>
       <div class="next"><small>Próximo horário livre</small><b id="nxT">--:--</b><span id="nxD"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="verso" aria-label="Frase do Studio Mary">
+  <div class="wrap">
+    <div class="card rv">
+      <span class="q" aria-hidden="true">“</span>
+      <blockquote>Consagre ao Senhor tudo o que você faz, <em>e os seus planos serão bem-sucedidos!</em> <span class="sp" aria-hidden="true">✦</span><span class="sp b" aria-hidden="true">✦</span></blockquote>
+      <div class="rl">Provérbios 16:3</div>
     </div>
   </div>
 </section>
