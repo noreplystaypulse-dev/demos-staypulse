@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Brasa Burger (demo StayPulse)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111315">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 40%27%3E%3Cpath d=%27M5 17C5 8 13 3 24 3s19 5 19 14z M4 26h40v5H4z M6 33h36c0 3-4 5-9 5H15c-5 0-9-2-9-5z%27 fill=%27%23FFC400%27/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111315;--card:#1D2023;--card2:#262A2E;--line:rgba(247,247,244,.1);--tx:#F7F7F4;--mut:rgba(247,247,244,.62);--y:#FFC400;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.demobar{background:#0B0C0D;color:rgba(247,247,244,.7);font-size:.72rem;text-align:center;padding:.38rem 1rem}
+.demobar b{color:var(--y)}
+.login{min-height:calc(100vh - 30px);display:grid;place-items:center;padding:24px}
+.lbox{width:min(380px,100%);background:var(--card);border-radius:24px;padding:32px 26px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.lbox svg{width:56px;height:46px;margin:0 auto 12px;color:var(--y)}
+.lbox h1{font:900 1.4rem Montserrat,sans-serif;margin:0}
+.lbox p{color:var(--mut);margin:.4rem 0 1.4rem;font-size:.9rem}
+input,select{width:100%;background:#131517;border:1px solid rgba(247,247,244,.16);border-radius:12px;padding:.75rem .85rem;font-size:16px;transition:border-color .2s}
+input:focus,select:focus{outline:0;border-color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:999px;padding:.85rem 1.3rem;font:700 .9rem Montserrat,sans-serif;text-decoration:none;transition:transform .4s var(--e),background .2s}
+.btn:active{transform:scale(.96)}
+.btn-y{background:var(--y);color:#111}
+.btn-l{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(247,247,244,.3)}
+.lbox .btn{width:100%;margin-top:.8rem}
+.lbox small{display:block;margin-top:1rem;color:var(--mut)}
+.app{display:none;max-width:980px;margin:0 auto;padding:18px 18px 90px}
+.on-app .login{display:none}.on-app .app{display:block}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top svg{width:40px;height:33px;color:var(--y)}
+.top h1{font:900 1.15rem/1.1 Montserrat,sans-serif;margin:0}
+.top small{display:block;color:var(--mut);font:500 .78rem Inter,sans-serif}
+.top .btn{margin-left:auto;padding:.6rem 1rem;font-size:.82rem}
+.tabs{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;width:max-content;margin-bottom:18px}
+.tabs button{border:0;background:none;border-radius:999px;padding:.6rem 1.1rem;font:700 .86rem Montserrat,sans-serif;color:var(--mut);transition:background .3s,color .3s}
+.tabs button.on{background:var(--y);color:#111}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.cats button{flex:none;border:1px solid rgba(247,247,244,.22);background:none;border-radius:999px;padding:.45rem .85rem;font-size:.8rem;font-weight:600}
+.cats button.on{background:var(--tx);color:#111;border-color:var(--tx)}
+.hint{color:var(--mut);font-size:.82rem;margin:0 0 14px}
+.row{display:grid;grid-template-columns:64px 1fr 120px 150px 120px;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px 10px 10px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line);transition:opacity .3s}
+.row.off{opacity:.6}
+.row img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#0E0F10}
+.row b{font:800 .95rem/1.2 Montserrat,sans-serif;display:block}
+.row small{color:var(--mut);font-size:.76rem}
+.pr{position:relative}
+.pr span{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--mut);font-size:.85rem}
+.pr input{padding-left:2.2rem}
+.sw{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--mut);cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:42px;height:24px;border-radius:12px;background:#3A3F44;position:relative;transition:background .3s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .4s var(--e)}
+.sw input:checked+i{background:#2BD46B}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--y);outline-offset:2px}
+.star{border:1px solid rgba(247,247,244,.22);background:none;border-radius:999px;padding:.5rem .7rem;font-size:.78rem;font-weight:600;white-space:nowrap}
+.star.on{background:var(--y);color:#111;border-color:var(--y)}
+.acts{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.top .btn{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h2{font:800 1rem Montserrat,sans-serif;margin:0 0 12px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font:700 .72rem Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:.4rem}
+.fld small{display:block;color:var(--mut);font-size:.74rem;margin-top:.3rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#F7F7F4;color:#111;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;font-size:.85rem;opacity:0;transition:opacity .3s,transform .5s var(--e);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.foot p{color:var(--mut);font-size:.78rem;margin:0;flex:1;min-width:220px}
+@media (max-width:760px){
+  .row{grid-template-columns:56px 1fr 1fr;grid-template-areas:"img nm nm" "pr pr sel" "acts acts acts";row-gap:10px}
+  .row img{width:56px;height:56px;grid-area:img}
+  .row .nm{grid-area:nm}.row .pr{grid-area:pr}.row .sel{grid-area:sel}.row .acts{grid-area:acts;justify-content:space-between}
+  .grid2{grid-template-columns:1fr}
+  .top .btn span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demobar"><b>PAINEL DEMO</b> · Brasa Burger é uma marca fictícia. As mudanças ficam salvas só neste navegador.</div>
+
+<div class="login">
+  <form class="lbox" id="lf">
+    <svg viewBox="0 0 48 40"><path d="M5 17C5 8 13 3 24 3s19 5 19 14z M3 22c4 3 7-1 10 1s6-2 9 0 6-2 9 0 6-2 9 0 4-1 5-1 M6 33h36c0 3-4 5-9 5H15c-5 0-9-2-9-5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="26" width="40" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <h1>Painel Brasa Burger</h1>
+    <p>Preços, disponibilidade, destaques e horários do site.</p>
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha">
+    <button class="btn btn-y" type="submit">Entrar</button>
+    <small>Demonstração: senha <b>brasa</b></small>
+  </form>
+</div>
+
+<div class="app">
+  <div class="top">
+    <svg viewBox="0 0 48 40"><path d="M5 17C5 8 13 3 24 3s19 5 19 14z M3 22c4 3 7-1 10 1s6-2 9 0 6-2 9 0 6-2 9 0 4-1 5-1 M6 33h36c0 3-4 5-9 5H15c-5 0-9-2-9-5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="26" width="40" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <div><h1>Brasa Burger</h1><small id="sum"></small></div>
+    <a class="btn btn-y" href="../" target="brasasite">Ver site <span>↗</span></a>
+  </div>
+  <div class="tabs" role="tablist"><button class="on" data-tab="menu">Cardápio</button><button data-tab="loja">Loja</button></div>
+
+  <section id="tMenu">
+    <p class="hint">Mude o preço, marque como esgotado ou escolha os 4 “Mais pedidos”. Com o site aberto em outra aba, a mudança aparece na hora.</p>
+    <div class="cats" id="cats"></div>
+    <div id="rows"></div>
+  </section>
+
+  <section id="tLoja" hidden>
+    <div class="grid2">
+      <div class="card"><h2>Pedidos</h2>
+        <div class="fld"><label for="wa">WhatsApp que recebe os pedidos</label><input id="wa" inputmode="numeric" placeholder="5511999999999"><small>Com DDI e DDD, só números. Vazio = WhatsApp da StayPulse (demo).</small></div>
+        <div class="fld"><label for="taxa">Taxa de entrega (R$)</label><input id="taxa" inputmode="decimal"></div>
+        <div class="fld"><label for="tempo">Tempo de entrega</label><input id="tempo" placeholder="35–50 min"></div>
+        <div class="fld"><label for="combo">Preço base do combo (R$)</label><input id="combo" inputmode="decimal"></div>
+      </div>
+      <div class="card"><h2>Horário e endereço</h2>
+        <div class="grid2" style="gap:10px"><div class="fld"><label for="abre">Abre</label><input id="abre" type="time"></div><div class="fld"><label for="fecha">Fecha</label><input id="fecha" type="time"></div></div>
+        <div class="fld"><label for="end">Endereço</label><input id="end"></div>
+        <div class="fld"><label for="cid">Cidade</label><input id="cid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot"><p>Nesta demonstração os dados ficam no navegador. Na versão final o painel salva na nuvem e vale para todos os clientes.</p><button class="btn btn-l" id="reset">Restaurar dados da demo</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../js/store.js"></script>
+<script src="../js/art.js"></script>
+<script>
+(function () {
+  const S = BrasaStore, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let raw = {}, cat = 'all';
+  const read = () => { try { raw = JSON.parse(localStorage.getItem(S.KEY)) || {}; } catch (e) { raw = {}; } raw.itens = raw.itens || {}; raw.config = raw.config || {}; };
+  let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1800); };
+  let st; const save = () => { clearTimeout(st); st = setTimeout(() => { S.save(raw) ? toast('Salvo · o site já atualizou') : toast('Não foi possível salvar'); summary(); }, 250); };
+  const it = id => (raw.itens[id] = raw.itens[id] || {});
+  const num = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? null : Math.round(n * 100) / 100; };
+  const src = m => m.foto.startsWith('art:') ? BrasaArt.url(m.foto.slice(4)) : '../img/' + m.foto + '.webp';
+  const fmt = v => Number(v).toFixed(2).replace('.', ',');
+
+  function summary() {
+    const d = S.load(); const off = d.menu.filter(m => !m.ativo).length;
+    $('#sum').textContent = `${d.menu.length} itens · ${off} esgotado${off === 1 ? '' : 's'} · ${d.menu.filter(m => m.top).length}/4 mais pedidos`;
+  }
+  function renderCats() {
+    $('#cats').innerHTML = [['all', 'Todos']].concat(S.CATS.map(c => [c.id, c.nome])).map(([k, n]) => `<button class="${k === cat ? 'on' : ''}" data-c="${k}">${esc(n)}</button>`).join('');
+  }
+  function renderRows() {
+    const d = S.load();
+    $('#rows').innerHTML = d.menu.filter(m => cat === 'all' || m.cat === cat).map(m => `<div class="row${m.ativo ? '' : ' off'}" data-id="${m.id}">
+      <img src="${src(m)}" alt="" style="object-position:${m.pos || '50% 50%'}"><div class="nm"><b>${esc(m.nome)}</b><small>${esc(S.CATS.find(c => c.id === m.cat).nome)}</small></div>
+      <label class="pr"><span>R$</span><input data-f="preco" inputmode="decimal" value="${fmt(m.preco)}" aria-label="Preço de ${esc(m.nome)}"></label>
+      <select data-f="badge" aria-label="Selo de ${esc(m.nome)}" class="sel">${['', 'Mais pedido', 'Duplo', 'Picante', 'Vegano', 'Novo', 'Para dividir'].map(b => `<option value="${b}"${m.badge === b ? ' selected' : ''}>${b || 'Sem selo'}</option>`).join('')}</select>
+      <div class="acts"><label class="sw"><input type="checkbox" data-f="ativo"${m.ativo ? ' checked' : ''}><i></i>${m.ativo ? 'Disponível' : 'Esgotado'}</label>
+      ${['smash', 'artesanais'].includes(m.cat) ? `<button class="star${m.top ? ' on' : ''}" data-f="top" title="Mostrar em Os mais pedidos">${m.top ? '★ Mais pedidos' : '☆ Mais pedidos'}</button>` : ''}</div></div>`).join('');
+  }
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; renderCats(); renderRows(); });
+  $('#rows').addEventListener('change', e => {
+    const row = e.target.closest('.row'), id = row.dataset.id, f = e.target.dataset.f;
+    if (f === 'preco') { const v = num(e.target.value); if (v == null || v < 0) { toast('Preço inválido'); return; } it(id).preco = v; e.target.value = fmt(v); }
+    if (f === 'badge') it(id).badge = e.target.value;
+    if (f === 'ativo') { it(id).ativo = e.target.checked; row.classList.toggle('off', !e.target.checked); e.target.parentNode.lastChild.textContent = e.target.checked ? 'Disponível' : 'Esgotado'; }
+    save();
+  });
+  $('#rows').addEventListener('click', e => {
+    const b = e.target.closest('[data-f="top"]'); if (!b) return;
+    const id = b.closest('.row').dataset.id, d = S.load(), m = d.menu.find(x => x.id === id);
+    if (m.top) { it(id).top = 0; }
+    else {
+      const used = d.menu.filter(x => x.top).map(x => x.top);
+      if (used.length >= 4) { toast('Máximo de 4 nos mais pedidos'); return; }
+      it(id).top = [1, 2, 3, 4].find(n => !used.includes(n));
+    }
+    S.save(raw); renderRows(); summary(); toast('Salvo · o site já atualizou');
+  });
+  const CF = { wa: 'whatsapp', taxa: 'taxaEntrega', tempo: 'tempoEntrega', combo: 'comboPreco', abre: 'abre', fecha: 'fecha', end: 'endereco', cid: 'cidade' };
+  function renderLoja() { const c = S.load().config; Object.entries(CF).forEach(([id, k]) => { const v = c[k]; $('#' + id).value = typeof v === 'number' ? fmt(v) : (v || ''); }); }
+  $('#tLoja').addEventListener('change', e => {
+    const k = CF[e.target.id]; if (!k) return; let v = e.target.value.trim();
+    if (k === 'taxaEntrega' || k === 'comboPreco') { v = num(v); if (v == null) { toast('Valor inválido'); return; } e.target.value = fmt(v); }
+    if (k === 'whatsapp') { v = v.replace(/\D/g, ''); e.target.value = v; }
+    raw.config[k] = v; save();
+  });
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#tMenu').hidden = b.dataset.tab !== 'menu'; $('#tLoja').hidden = b.dataset.tab !== 'loja'; }));
+  $('#reset').addEventListener('click', () => { S.reset(); read(); renderRows(); renderLoja(); summary(); toast('Dados da demo restaurados'); });
+  function enter() { document.body.classList.add('on-app'); try { sessionStorage.setItem('brasa-adm', 1); } catch (e) {} read(); renderCats(); renderRows(); renderLoja(); summary(); }
+  $('#lf').addEventListener('submit', e => { e.preventDefault(); if ($('#pw').value.trim().toLowerCase() === 'brasa') enter(); else { toast('Senha incorreta'); $('#pw').select(); } });
+  try { if (sessionStorage.getItem('brasa-adm')) enter(); } catch (e) {}
+})();
+</script>
+</body>
+</html>
