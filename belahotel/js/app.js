@@ -1,6 +1,6 @@
 /* Bela Hotel · motor de reserva, catálogo, comparador, favoritos, extras e WhatsApp (DEMO) */
 (() => {
-const S = window.BelaStore, A = window.BelaArt, M = window.BelaMotion, $ = id => document.getElementById(id);
+const S = window.BelaStore, A = window.BelaArt, M = window.BelaMotion, F = window.BelaFotos, $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let DB = S.load();
 const C = () => DB.config;
@@ -16,7 +16,10 @@ const ICO = {
   ppl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/></svg>',
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg>',
   wa: '<svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>',
-  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19" r="1"/></svg>',
+  mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  cal: '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
 };
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2200); }
 const wnum = () => String(C().whatsapp || C().whatsappDemo).replace(/\D/g, '');
@@ -36,22 +39,21 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.class
 function syncLight(t) { document.querySelectorAll('.lightsw button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 document.querySelector('.lightsw').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t;
-  scene.dataset.t = t; syncLight(t); BelaScene.luzes(scene, t !== 'day', t === 'night' ? 900 : 1300);
+  scene.dataset.t = t; syncLight(t);
 };
-M.heroScroll($('heroWrap'), scene, $('iris'), $('hUi'), p => {
+M.heroScroll($('heroWrap'), $('stage'), p => {
   heroP = p;
-  $('iris').querySelector('.mf').style.setProperty('--mo', Math.max(0, Math.min(1, (p - .45) / .35)).toFixed(3));
-  $('hFoot').style.opacity = document.body.classList.contains('intro-done') ? Math.max(0, 1 - p * 3) : '';
-  $('hFoot').style.pointerEvents = p > .3 ? 'none' : '';
+  $('hFoot').style.pointerEvents = p > .25 ? 'none' : '';
+  document.querySelector('.lightsw').style.pointerEvents = p > .2 ? 'none' : '';
   dockUpd();
 });
 function dockUpd() {
   const pastHero = $('heroWrap').getBoundingClientRect().bottom < innerHeight * .6;
-  const show = document.body.classList.contains('intro-done') && (heroP > .28 || pastHero) && !document.querySelector('.sheet.open');
+  const show = document.body.classList.contains('intro-done') && (heroP > .22 || pastHero) && !document.querySelector('.sheet.open');
   $('dock').classList.toggle('show', show);
   document.body.classList.toggle('docked', show);
   if (!show && $('dock').classList.contains('open')) dockClose();
-  $('top').classList.toggle('solid', $('heroWrap').getBoundingClientRect().bottom < 80 || M.RM && scrollY > innerHeight * .8);
+  $('top').classList.toggle('solid', $('heroWrap').getBoundingClientRect().bottom < 80);
 }
 addEventListener('scroll', dockUpd, { passive: true });
 
@@ -86,11 +88,15 @@ $('favOnly').onclick = () => { st.soFav = !st.soFav; $('favOnly').classList.togg
 $('clearF').onclick = () => { st.f.clear(); st.q = ''; st.soFav = false; $('q').value = ''; $('favOnly').classList.remove('on'); document.querySelectorAll('#fchips .chip').forEach(c => c.classList.remove('on')); render(); };
 
 /* ===== dados de cada quarto ===== */
+/* fotos reais do painel substituem as conceituais; sem nenhuma foto, usa as ilustrações; a planta vem sempre por último */
 function vistas(q) {
-  const fotos = (q.fotos || []).map((src, i) => ({ k: 'img', src, nome: 'Foto ' + (i + 1) }));
-  return fotos.concat(A.VIEWS.map(v => ({ k: 'svg', v: v.id, nome: v.nome })), [{ k: 'plan', nome: 'Planta' }]);
+  const reais = (q.fotos || []).map((src, i) => ({ k: 'img', src, thumb: src, nome: i ? 'Foto ' + (i + 1) : 'Capa' }));
+  const base = reais.length ? reais : (F.of(q) || A.VIEWS.map(v => ({ k: 'svg', v: v.id, nome: v.nome, conc: true })));
+  return base.concat([{ k: 'plan', nome: 'Planta' }]);
 }
-function vHTML(q, it) { return it.k === 'img' ? `<img src="${esc(it.src)}" alt="${esc(q.nome)} · ${esc(it.nome)}" loading="lazy">` : it.k === 'plan' ? A.planSVG(q) : A.roomSVG(q, it.v); }
+function vHTML(q, it, th) { return it.k === 'img' ? `<img src="${esc(th ? it.thumb || it.src : it.src)}" alt="${esc(q.nome)} · ${esc(it.nome)}" loading="lazy" decoding="async">` : it.k === 'plan' ? A.planSVG(q) : A.roomSVG(q, it.v); }
+function capaHTML(q) { const c = F.capa(q); return c ? `<img src="${esc(c.thumb || c.src)}" alt="" loading="lazy">` : A.roomSVG(q, 'quarto'); }
+const isConc = q => !(q.fotos && q.fotos.length);
 function cot(q, tar, ex) { return S.cotar(DB, q, st.ci, st.co, st.ad, st.cr, tar || st.tar, ex ? [...ex] : []); }
 function status(q) {
   const c = cot(q);
@@ -119,39 +125,39 @@ function setLayer(stage, i, curtain) {
 function buildCard(q) {
   const V = vistas(q), el = document.createElement('article');
   el.className = 'rm'; el.dataset.id = q.id; el.dataset.sel = 0;
-  el.innerHTML = `<div class="rm-media">
-      <div class="rm-stage" data-open>${V.map((it, i) => `<div class="lyr${it.k === 'plan' ? ' plan' : ''}${i === 0 ? ' on' : ''}">${vHTML(q, it)}</div>`).join('')}
-        <div class="r-badges"><span class="bdg"><i></i><span class="bt"></span></span></div>
-        <button class="fav" data-fav aria-label="Salvar nos favoritos">${ICO.heart}</button>
-        <span class="concept">${q.fotos && q.fotos.length ? 'Foto enviada no painel' : 'Ilustração conceitual · DEMO'}</span>
-      </div>
-      <div class="strip">${V.map((it, i) => `<button type="button" data-v="${i}" class="${i === 0 ? 'on' : ''}"><span class="th${it.k === 'plan' ? ' pl' : ''}">${vHTML(q, it)}</span>${esc(it.nome)}</button>`).join('')}</div>
-    </div>
-    <div class="rm-info">
+  el.innerHTML = `<div class="rm-info">
       <span class="rno"></span>
       <h3>${esc(q.nome)}</h3>
       <p class="rs">${esc(q.resumo)}</p>
-      <div class="meta"><span>${ICO.area}${q.area} m²</span><span>${ICO.bed}${esc(q.camas)}</span><span>${ICO.ppl}até ${q.cap}</span><span>Vista: ${esc(q.vista)}</span></div>
-      <div class="price"><div><div class="pn"><span class="pv"></span> <small>/ noite</small></div></div><div class="tt"><span class="tn"></span><b class="tv"></b></div></div>
-      <div class="r-act"><button class="btn b-line" data-open>Ver detalhes</button><button class="btn b-ink" data-book>Reservar <span class="arr">→</span></button><label class="cmpck"><input type="checkbox" data-cmp>Comparar</label></div>
+      <div class="meta"><span>${ICO.area}${q.area} m²</span><span>${ICO.bed}${esc(q.camas)}</span><span>${ICO.ppl}até ${q.cap}</span><span>${ICO.wifi}Wi-Fi</span></div>
+      <div class="price"><div class="pn"><span class="pv"></span> <small>/ noite</small></div><div class="tt"><span class="tn"></span><b class="tv"></b></div></div>
+      <div class="r-act"><button class="btn b-ink" data-open>Ver detalhes</button><button class="btn b-terra" data-book>Reservar <span class="arr">→</span></button><button class="btn b-line cmpb" data-cmp aria-pressed="false">${ICO.mark}Comparar</button></div>
+    </div>
+    <div class="rm-media">
+      <div class="rm-stage" data-open>${V.map((it, i) => `<div class="lyr${it.k === 'plan' ? ' plan' : ''}${i === 0 ? ' on' : ''}">${vHTML(q, it)}</div>`).join('')}
+        <div class="r-badges"><span class="bdg"><i></i><span class="bt"></span></span></div>
+        <button class="fav" data-fav aria-label="Salvar nos favoritos">${ICO.heart}</button>
+        <span class="concept">${isConc(q) ? 'Imagem conceitual · DEMO' : 'Foto do hotel'}</span>
+      </div>
+      <div class="strip">${V.slice(0, 5).map((it, i) => `<button type="button" data-v="${i}" class="${i === 0 ? 'on' : ''}${it.k === 'plan' ? ' pl' : ''}" aria-label="${esc(it.nome)}">${vHTML(q, it, true)}<span>${esc(it.nome)}</span></button>`).join('')}</div>
     </div>`;
-  const stage = el.querySelector('.rm-stage'), vi = V.findIndex(v => v.v === 'vista');
-  stage.addEventListener('mouseenter', () => { if (+el.dataset.sel === 0 && vi > 0) setLayer(stage, vi); });
-  stage.addEventListener('mouseleave', () => setLayer(stage, +el.dataset.sel));
+  const stage = el.querySelector('.rm-stage');
   el.querySelector('.strip').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const i = +b.dataset.v; el.dataset.sel = i;
     el.querySelectorAll('.strip button').forEach(x => x.classList.toggle('on', x === b)); setLayer(stage, i, true); });
   el.addEventListener('click', e => {
     if (e.target.closest('[data-fav]')) { e.stopPropagation(); return togFav(q.id); }
     if (e.target.closest('[data-book]')) return openRoom(q.id, true);
+    if (e.target.closest('[data-cmp]')) return togCmp(q.id);
     if (e.target.closest('[data-open]') && !e.target.closest('.strip')) return openRoom(q.id);
-  });
-  el.querySelector('[data-cmp]').addEventListener('change', e => {
-    const c = e.target;
-    if (c.checked) { if (st.cmp.length >= 3) { c.checked = false; return toast('Compare até 3 quartos'); } st.cmp.push(q.id); } else st.cmp = st.cmp.filter(x => x !== q.id);
-    tray();
   });
   CARDS.set(q.id, el);
   return el;
+}
+function togCmp(id) {
+  if (st.cmp.includes(id)) st.cmp = st.cmp.filter(x => x !== id);
+  else { if (st.cmp.length >= 3) return toast('Compare até 3 quartos'); st.cmp.push(id); }
+  CARDS.forEach((el, k) => { const b = el.querySelector('[data-cmp]'); b.classList.toggle('on', st.cmp.includes(k)); b.setAttribute('aria-pressed', st.cmp.includes(k)); });
+  tray();
 }
 function updCard(el, q, i) {
   const c = cot(q), s = status(q), b = el.querySelector('.bdg');
@@ -164,7 +170,7 @@ function updCard(el, q, i) {
   el.querySelector('.tn').textContent = `${c.noites} noite${c.noites > 1 ? 's' : ''}`;
   M.num(el.querySelector('.tv'), c.total);
   const bk = el.querySelector('[data-book]'); bk.classList.toggle('dis', s.k === 'no');
-  el.querySelector('[data-cmp]').checked = st.cmp.includes(q.id);
+  const cb = el.querySelector('[data-cmp]'); cb.classList.toggle('on', st.cmp.includes(q.id)); cb.setAttribute('aria-pressed', st.cmp.includes(q.id));
 }
 function rebuildCards() { CARDS.forEach(el => el.remove()); CARDS.clear(); }
 
@@ -200,7 +206,7 @@ function togFav(id) {
 /* ===== comparação ===== */
 function tray() {
   $('tray').classList.toggle('show', st.cmp.length > 0 && !document.querySelector('.sheet.open'));
-  $('trayTh').innerHTML = st.cmp.map(id => { const q = DB.quartos.find(x => x.id === id); return q ? `<span>${A.roomSVG(q, 'quarto')}</span>` : ''; }).join('');
+  $('trayTh').innerHTML = st.cmp.map(id => { const q = DB.quartos.find(x => x.id === id); return q ? `<span>${capaHTML(q)}</span>` : ''; }).join('');
   $('trayTx').textContent = st.cmp.length + (st.cmp.length > 1 ? ' quartos' : ' quarto');
   $('cmpGo').classList.toggle('dis', st.cmp.length < 2);
 }
@@ -211,7 +217,7 @@ $('cmpGo').onclick = () => {
   const amen = [...new Set(Q.flatMap(q => q.amen))];
   const row = (k, f) => `<div class="k">${k}</div>` + Q.map((q, i) => `<div data-col="${i}">${f(q, i)}</div>`).join('');
   $('cmpBody').innerHTML = `<div class="cmp" style="--n:${Q.length}">
-    <div></div>${Q.map((q, i) => `<div data-col="${i}" style="border:0"><div class="ci">${q.fotos && q.fotos[0] ? `<img src="${esc(q.fotos[0])}" alt="">` : A.roomSVG(q, 'quarto')}</div><h4>${esc(q.nome)}</h4></div>`).join('')}
+    <div></div>${Q.map((q, i) => `<div data-col="${i}" style="border:0"><div class="ci">${capaHTML(q)}</div><h4>${esc(q.nome)}</h4></div>`).join('')}
     ${row('Situação', q => { const s = status(q); return `<span class="bdg ${s.k}" style="background:var(--paper2)"><i></i>${s.t}</span>`; })}
     ${row('Por noite', (q, i) => `<b>${S.brl(cs[i].porNoite)}</b>`)}
     ${row(`Total (${cs[0].noites} noite${cs[0].noites > 1 ? 's' : ''})`, (q, i) => `<b class="${cs[i].total === menor ? 'best' : ''}">${S.brl(cs[i].total)}</b>${cs[i].total === menor ? '<br><small class="best">menor total</small>' : ''}`)}
@@ -242,19 +248,20 @@ function openRoom(id, foco) {
   const card = CARDS.get(id); st.img = card ? +card.dataset.sel : 0;
   $('rmT').textContent = q.nome; $('rmFav').classList.toggle('on', FAV.has(id));
   const V = vistas(q);
-  $('galStage').innerHTML = V.map((it, i) => `<div class="lyr${it.k === 'plan' ? ' plan' : ''}${i === st.img ? ' on' : ''}">${vHTML(q, it)}</div>`).join('') + `<span class="concept">${q.fotos && q.fotos.length ? 'Fotos do painel + ilustrações' : 'Ilustrações conceituais · DEMO'}</span><button class="gal-nav l" aria-label="Imagem anterior">‹</button><button class="gal-nav r" aria-label="Próxima imagem">›</button>`;
-  $('galStrip').innerHTML = V.map((it, i) => `<button type="button" data-v="${i}" class="${i === st.img ? 'on' : ''}"><span class="th${it.k === 'plan' ? ' pl' : ''}">${vHTML(q, it)}</span>${esc(it.nome)}</button>`).join('');
+  $('galStage').innerHTML = V.map((it, i) => `<div class="lyr${it.k === 'plan' ? ' plan' : ''}${i === st.img ? ' on' : ''}">${vHTML(q, it)}</div>`).join('') + `<span class="concept">${isConc(q) ? 'Imagens conceituais · DEMO' : 'Fotos do hotel'}</span><button class="gal-nav l" aria-label="Imagem anterior">‹</button><button class="gal-nav r" aria-label="Próxima imagem">›</button>`;
+  $('galStrip').innerHTML = V.map((it, i) => `<button type="button" data-v="${i}" class="${i === st.img ? 'on' : ''}${it.k === 'plan' ? ' pl' : ''}" aria-label="${esc(it.nome)}">${vHTML(q, it, true)}<span>${esc(it.nome)}</span></button>`).join('');
+  $('galStrip').style.gridTemplateColumns = `repeat(${Math.max(5, V.length)},1fr)`;
   $('pSobre').innerHTML = `<p class="lead">${esc(q.resumo)}</p>
     <div class="meta"><span>${ICO.area}${q.area} m²</span><span>${ICO.bed}${esc(q.camas)}</span><span>${ICO.ppl}até ${q.cap} hóspedes</span><span>Vista: ${esc(q.vista)}</span></div>
     <p class="muted" style="margin:16px 0 0;font-size:.9rem">Indicado para: ${(q.perfil || []).map(esc).join(', ')}.</p>
-    <p style="margin:14px 0 0"><span class="tag">Quarto conceito · ilustrações e planta esquemática</span></p>`;
+    <p style="margin:14px 0 0"><span class="tag">Quarto conceito · ${isConc(q) ? 'imagens geradas' : 'fotos do hotel'} e planta esquemática</span></p>`;
   $('pAmen').innerHTML = (q.amen || []).map(a => `<div>${ICO.ok}${esc(S.AMEN[a] || a)}</div>`).join('');
   $('pPol').innerHTML = polHTML();
   document.querySelectorAll('#shRoom .dtabs button').forEach((b, i) => b.classList.toggle('on', i === 0));
   document.querySelectorAll('#shRoom .pane').forEach((p, i) => p.classList.toggle('on', i === 0));
   resv(); open('shRoom'); $('rmPn').scrollTop = 0;
   M.abrir($('rmPn'), card && !card.hidden ? card.querySelector('.rm-stage') : null);
-  if (foco && innerWidth < 960) setTimeout(() => $('resv').scrollIntoView({ behavior: M.RM ? 'auto' : 'smooth', block: 'start' }), 800);
+  if (foco && innerWidth < 960) setTimeout(() => $('resv').scrollIntoView({ behavior: M.RM ? 'auto' : 'smooth', block: 'start' }), 420);
 }
 function galGo(i) {
   const q = DB.quartos.find(x => x.id === st.cur), n = vistas(q).length; st.img = (i + n) % n;
@@ -274,12 +281,15 @@ document.querySelector('#shRoom .dtabs').onclick = e => { const b = e.target.clo
 function resv() {
   const q = DB.quartos.find(x => x.id === st.cur); if (!q) return;
   const c = cot(q, st.tar, st.ex), s = status(q), nome = $('rvNome') ? $('rvNome').value : '', obs = $('rvObs') ? $('rvObs').value : '';
-  const prevKeys = resv.keys || ''; const keys = c.ex.map(e => e.nome).join('|') + (c.cafe ? '|cafe' : '');
+  const prevKeys = resv.keys || ''; const t0 = c.tarifa; const keys = c.ex.map(e => e.nome).join('|') + (c.cafe ? '|cafe' : '') + '|' + [t0.cafe ? 'Café da manhã incluído' : 'Café da manhã (pode pedir na recepção)', 'Wi-Fi gratuito', t0.id === 'flex' ? 'Cancelamento grátis até 18h do dia' : `Cancelamento grátis até ${C().cancelamento}h antes`, 'Sem cadastro e sem pagar agora'].map(n => 't:' + n).join('|');
+  const t = c.tarifa, inc = [['Wi-Fi gratuito', true], [t.cafe ? 'Café da manhã incluído' : 'Café da manhã (pode pedir na recepção)', !!t.cafe],
+    [t.id === 'flex' ? 'Cancelamento grátis até 18h do dia' : `Cancelamento grátis até ${C().cancelamento}h antes`, true], ['Sem cadastro e sem pagar agora', true]];
   $('resv').innerHTML = `<h4>Sua reserva</h4>
-    <div class="rv-dates"><div class="fld"><label for="rvCi">Check-in</label><input type="date" id="rvCi" value="${st.ci}" min="${hoje}"></div><div class="fld"><label for="rvCo">Check-out</label><input type="date" id="rvCo" value="${st.co}" min="${add(st.ci, 1)}"></div></div>
-    <div class="stp" style="padding:6px 4px"><div>Hóspedes<small>${gLabel()}</small></div><div class="c"><button type="button" data-rg="ad" data-d="-1" aria-label="Menos adultos">−</button><b>${st.ad}</b><button type="button" data-rg="ad" data-d="1" aria-label="Mais adultos">+</button><span class="muted" style="font-size:.78rem">ad.</span><button type="button" data-rg="cr" data-d="-1" aria-label="Menos crianças">−</button><b>${st.cr}</b><button type="button" data-rg="cr" data-d="1" aria-label="Mais crianças">+</button><span class="muted" style="font-size:.78rem">cr.</span></div></div>
+    <div class="rv-dates"><div class="fld">${ICO.cal}<div><label for="rvCi">Check-in</label><input type="date" id="rvCi" value="${st.ci}" min="${hoje}"></div></div><div class="fld">${ICO.cal}<div><label for="rvCo">Check-out</label><input type="date" id="rvCo" value="${st.co}" min="${add(st.ci, 1)}"></div></div></div>
+    <div class="rv-g"><div><span class="lb">Hóspedes</span><b class="v">${gLabel()}</b></div><div class="c"><small>ad.</small><button type="button" data-rg="ad" data-d="-1" aria-label="Menos adultos">−</button><button type="button" data-rg="ad" data-d="1" aria-label="Mais adultos">+</button><small>cr.</small><button type="button" data-rg="cr" data-d="-1" aria-label="Menos crianças">−</button><button type="button" data-rg="cr" data-d="1" aria-label="Mais crianças">+</button></div></div>
     ${s.k === 'no' ? `<div class="note bad">${s.t === 'Esgotado nessas datas' ? 'Este quarto está esgotado em alguma noite dessas datas. Tente outras datas ou outro quarto.' : `Este quarto acomoda até ${q.cap} hóspedes. Para o seu grupo, veja o Quarto Família ou peça 2 quartos.`}</div>` : `<div class="note ok">✓ Disponível de ${fmtDs(st.ci)} a ${fmtDs(st.co)} (teste)</div>`}
-    <div class="tarl">${DB.tarifas.map(t => { const ct = cot(q, t.id); return `<label class="${t.id === st.tar ? 'on' : ''}"><input type="radio" name="rvTar" value="${t.id}" ${t.id === st.tar ? 'checked' : ''}><span><b>${esc(t.nome)}</b><small>${esc(t.desc)}</small></span><span class="pp">${S.brl(ct.porNoite)}<small><br>/ noite</small></span></label>`; }).join('')}</div>
+    <div class="tarl">${DB.tarifas.map(tt => { const ct = cot(q, tt.id); return `<label class="${tt.id === st.tar ? 'on' : ''}"><input type="radio" name="rvTar" value="${tt.id}" ${tt.id === st.tar ? 'checked' : ''}><span><b>${esc(tt.nome)}</b><small>${esc(tt.desc)}</small></span><span class="pp">${S.brl(ct.diarias + ct.cafe)}<small><br>${ct.noites} noite${ct.noites > 1 ? 's' : ''}</small></span></label>`; }).join('')}</div>
+    <div class="inc">${inc.map(([n, y]) => `<div class="${prevKeys.includes('t:' + n) ? '' : 'rowin'}"><span>${n}</span><span class="${y ? 'y' : 'n'}">${y ? '✓' : 'opcional'}</span></div>`).join('')}</div>
     <div class="sub">Extras</div>
     <div class="ex">${DB.extras.map(e => `<label><input type="checkbox" value="${e.id}" ${st.ex.has(e.id) ? 'checked' : ''}><span>${esc(e.nome)}<small>${esc(e.desc)}</small></span><span class="v">${S.brl(e.valor)}${e.por === 'noite' ? '<small class="muted">/noite</small>' : ''}</span></label>`).join('')}</div>
     <div class="brk">
@@ -291,9 +301,8 @@ function resv() {
     </div>
     <input class="inp" id="rvNome" placeholder="Seu nome (opcional)" value="${esc(nome)}" autocomplete="name">
     <input class="inp" id="rvObs" placeholder="Pedido especial (opcional): andar alto, berço..." value="${esc(obs)}" style="margin-top:8px">
-    <a class="btn b-terra${s.k === 'no' ? ' dis' : ''}" id="rvWa" target="_blank" rel="noopener" style="width:100%;margin-top:14px;padding:1.05rem">${ICO.wa}Enviar pedido no WhatsApp</a>
-    <button class="btn b-line" id="rvCopy" style="width:100%;margin-top:8px">Copiar mensagem para a recepção</button>
-    <p class="muted" style="font-size:.78rem;margin:.8rem 0 0;text-align:center">Sem cadastro e sem pagamento agora. A recepção confirma disponibilidade e valor.</p>`;
+    <a class="btn b-terra${s.k === 'no' ? ' dis' : ''}" id="rvWa" target="_blank" rel="noopener" style="width:100%;margin-top:14px;padding:1.1rem;font-size:1.02rem">${ICO.wa}Enviar pedido no WhatsApp <span class="arr">→</span></a>
+    <button class="btn b-line" id="rvCopy" style="width:100%;margin-top:8px">Copiar mensagem para a recepção</button>`;
   resv.keys = keys;
   const tot = $('rvTot'); if (resv.prev != null) tot.dataset.v = resv.prev; M.num(tot, c.total); resv.prev = c.total;
   const wa = $('rvWa'), upd = () => { wa.href = waLink(msg(q)); }; upd();
@@ -372,19 +381,12 @@ function map() {
   $('map').addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) pick(+g.dataset.i); });
   $('near').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
 }
-/* flores nas bordas das seções */
-function blooms() {
-  const fl = (x, y, s, r, c) => `<g><g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${[0, 1, 2, 3, 4].map(i => `<path d="M0 0 C-16 -22 -9 -46 0 -50 C9 -46 16 -22 0 0Z" transform="rotate(${i * 72})" fill="${c}"/>`).join('')}<circle r="6" fill="#F2C75C"/></g></g>`;
-  const leaf = `<g><path d="M20 190 C40 120 90 80 170 60 C120 100 80 140 60 195Z" fill="#5E7553" opacity=".85"/><path d="M60 195 C70 150 110 110 150 92" stroke="#43573B" stroke-width="2" fill="none"/></g>`;
-  document.querySelectorAll('.bloom').forEach((b, k) => { b.innerHTML = leaf + fl(70, 90, .9, 10 + k * 20, '#C23A5E') + fl(130, 130, .65, 40, '#D6416B') + fl(52, 150, .5, 70, '#B65F3A'); });
-}
-
 /* painel aberto em outra aba: atualiza na hora */
 addEventListener('storage', e => { if (e.key === S.KEY) { DB = S.load(); fillTar(); setWa(); rebuildCards(); ops(); render(); } });
 
 $('yr').textContent = new Date().getFullYear();
 $('gBtn').textContent = gLabel();
-blooms(); ops(); map(); render();
+ops(); map(); render();
 M.reveal();
 dockUpd();
 })();
