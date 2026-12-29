@@ -617,7 +617,7 @@ function openProd(id) {
   renderPhotos(); renderChips(); $('shProd').classList.add('open');
 }
 function renderPhotos() {
-  $('pPhotos').innerHTML = fotos.map((f, i) => `<div class="ph"><img src="${f}" alt="">${i ? '' : '<span class="cv">CAPA</span>'}<button data-i="${i}" aria-label="Remover foto">✕</button></div>`).join('') + `<label class="add" for="pFile"><b>＋</b>Adicionar fotos</label>`;
+  $('pPhotos').innerHTML = fotos.map((f, i) => `<div class="ph"><img src="${fix(f)}" alt="">${i ? '' : '<span class="cv">CAPA</span>'}<button data-i="${i}" aria-label="Remover foto">✕</button></div>`).join('') + `<label class="add" for="pFile"><b>＋</b>Adicionar fotos</label>`;
 }
 $('pPhotos').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) { fotos.splice(+b.dataset.i, 1); renderPhotos(); } };
 $('pFile').onchange = async e => { for (const f of e.target.files) { if (fotos.length >= 6) { toast('Máximo de 6 fotos por peça'); break; } fotos.push(await compress(f, 900)); } e.target.value = ''; renderPhotos(); };
