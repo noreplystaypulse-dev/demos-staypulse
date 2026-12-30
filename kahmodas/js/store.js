@@ -3,7 +3,7 @@
    Na versão final: dados no Supabase e fotos/vídeos no Cloudflare R2 (até 50 vídeos ativos).
    Fotos e vídeos: do Instagram @kahmodasrg. PREÇOS ILUSTRATIVOS (a confirmar com a loja). */
 (function () {
-  const KEY = 'kahmodas-demo-v1';
+  const KEY = 'kahmodas-demo-v2';
 
   const CONFIG = {
     whatsapp: '5511975387719',      // DEMO: pedidos de teste chegam na StayPulse. Trocar pelo WhatsApp da Kah Modas.
@@ -20,7 +20,7 @@
     /* entregas (valores de exemplo, editáveis no painel) */
     motoboy: [['Centro', 8], ['Cidade Nova', 10], ['Vila São Miguel', 10], ['Parque Marinha', 12], ['Cassino', 15]],
     hidroviaria: { valor: 15, destino: 'São José do Norte' },
-    beneficios: [['card', 'Pague no site', 'Pix ou cartão em até 6x'], ['truck', 'Enviamos para todo o Brasil', 'frete calculado pelo CEP'], ['box', 'Motoboy na cidade', 'valor por bairro'], ['pix', 'Compra segura', 'Mercado Pago']],
+    beneficios: [['gem', 'Qualidade', 'garantida'], ['truck', 'Entrega', 'para todo o Brasil'], ['lock', 'Compra segura', 'Mercado Pago'], ['card', 'Pagamento', 'Pix ou até 6x']],
     sobre: 'Na Kah Modas cada look é escolhido para você arrasar: vestidos, conjuntos, croppeds, shorts, saias e tênis que são tendência, com novidades toda semana. Vem conhecer a nossa loja na Dom Bosco ou compre pelo site: enviamos para todo o Brasil. 💖'
   };
 

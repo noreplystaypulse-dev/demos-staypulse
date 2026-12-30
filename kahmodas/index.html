@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@700;800;900&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=Dancing+Script:wght@700&family=Permanent+Marker&family=Montserrat:wght@700;800;900&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --teal:#D81B72; --teal-d:#1A1218; --teal-l:#FFE4F1; --pink:#E8147F; --pink-l:#FFE8F3; --tif:#F7A8CF; --sal:#C98B9F; --blush:#FFF5FA;
@@ -295,8 +295,6 @@ header::after{content:"";display:block;height:4px;background:linear-gradient(90d
 .marquee{background:linear-gradient(90deg,#1A1218,#3A1529 50%,#1A1218)}
 .marquee span::before{content:"♡ ";color:#FF5FA8}
 .brand img{box-shadow:0 0 0 3px #fff,0 0 0 5px #E8147F;border-radius:50%}
-.wm{font-family:"Great Vibes",cursive!important;font-weight:400!important;font-size:2.15rem!important;letter-spacing:0!important;color:#1A1218!important;line-height:1}
-.wm em{font-style:normal;color:#E8147F}.wm i{font-style:normal;font-family:Lexend;font-size:1.1rem;color:#E8147F;margin-left:2px}
 .brand small{color:#E8147F;letter-spacing:.2em;text-transform:uppercase;font-size:.6rem}
 h1,h2,.sec-h h2{font-family:Montserrat,Lexend,sans-serif;font-weight:800;letter-spacing:-.01em}
 .intro h1{font-size:clamp(1.5rem,3vw,2.2rem)}.intro h1 em{color:#E8147F;font-style:normal}
@@ -601,128 +599,529 @@ footer a{color:#FF8CC3}
 .ou::before,.ou::after{content:"";flex:1;height:1px;background:#F3D6E5}
 .paybadge{display:inline-block;border-radius:999px;padding:.45rem 1rem;font-weight:700;font-size:.9rem;margin:2px 0 6px}
 .paybadge.ok{background:#E3F7EC;color:#137a43}.paybadge.pend{background:#F6DFE7;color:#6B1F38}
+
+/* =====================================================================
+   KAH MODAS · layout em blocos (moodboard) — sobrescreve o tema anterior
+   ===================================================================== */
+html:has(body.kb){overflow-x:clip}
+.kb{--wine:#6E0B3F;--hot:#FF1F8E;--hot2:#E0107A;--navy:#140B2E;--navy2:#2A0F3F;--kb-r:26px;--kb-sh:0 22px 44px -26px rgba(176,16,94,.38),0 2px 8px rgba(176,16,94,.06);
+  background:#FDF2F7;font-family:Lexend,system-ui,sans-serif;overflow-x:clip}
+.kb .demo-bar{position:relative;z-index:3}
+.kb-bg{position:absolute;left:0;right:0;top:0;height:1600px;overflow:hidden;pointer-events:none;z-index:0}
+.kb-blob{position:absolute;z-index:0;border-radius:50%;filter:blur(60px);pointer-events:none}
+.kb-blob.b1{width:620px;height:520px;right:-180px;top:-120px;background:#FFC9E2}
+.kb-blob.b2{width:520px;height:520px;left:-220px;top:560px;background:#FFE0EE}
+.kb-main{position:relative;z-index:1}
+.kb-wrap{width:min(1480px,95%);margin:0 auto}
+.kb-card{background:#fff;border-radius:var(--kb-r);box-shadow:var(--kb-sh);border:1px solid #FBE4EF;position:relative;overflow:hidden}
+.kb h1,.kb h2,.kb h3,.kb h4{font-family:Montserrat,Lexend,sans-serif}
+
+/* logotipo em letra cursiva */
+.wm{font-family:"Dancing Script","Great Vibes",cursive;font-weight:700;font-size:2.35rem;line-height:1;color:#1A1218;white-space:nowrap;letter-spacing:-.01em;display:inline-flex;align-items:baseline}
+.wm em{font-style:normal;color:var(--hot);margin-left:.2em}
+.wm i{font-style:normal;font-family:Lexend,sans-serif;color:var(--hot);font-size:.62em;margin-left:.08em;transform:translateY(-.35em)}
+a:has(>.wm){text-decoration:none}
+
+/* botões */
+.kb-btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.78rem 1.35rem;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;font:600 .92rem Lexend,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 12px 26px -12px rgba(255,31,142,.85),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.kb-btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(255,31,142,.9)}
+.kb-btn b{font-weight:500;transition:transform .25s}.kb-btn:hover b{transform:translateX(3px)}
+.kb-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.75);box-shadow:none}
+.kb-btn.ghost:hover{background:#fff;color:var(--navy)}
+.kb-lnk{background:none;border:0;color:var(--hot2);font:600 .88rem Lexend,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.kb-lnk b{font-weight:500}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid #F6DCE8;background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;color:#1A1218;transition:.2s;padding:0}
+.ib:hover{border-color:var(--hot);color:var(--hot)}
+.ib svg{width:21px;height:21px}
+.ib .n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--hot);color:#fff;font-size:.66rem;font-weight:700;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
+.ib .n:empty{display:none}
+
+/* títulos dos blocos */
+.kb-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:16px}
+.kb-h h2{display:flex;align-items:center;gap:.7rem;font-size:1.28rem;font-weight:800;color:var(--wine);letter-spacing:-.01em;margin:0}
+.kb-h h2>span{display:flex;flex-direction:column}
+.kb-h small{font:400 .8rem Lexend,sans-serif;color:#7A6470;margin-top:.15rem;letter-spacing:0}
+.kb-ico{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;display:grid;place-items:center;font-style:normal;box-shadow:0 10px 20px -10px rgba(255,31,142,.9)}
+.kb-ico svg{width:20px;height:20px}.kb-ico img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.kb-arr{display:flex;gap:8px}
+.kb-arr button{width:38px;height:38px;border-radius:50%;border:1px solid #F2D5E3;background:#fff;font-size:1.25rem;line-height:1;cursor:pointer;color:#1A1218;transition:.2s}
+.kb-arr button:hover{background:var(--hot);border-color:var(--hot);color:#fff}
+
+/* grade principal */
+.kb-row{display:grid;gap:18px;margin-top:18px}
+.kb-a{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);margin-top:20px}
+.kb-b{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.kb-c{grid-template-columns:1fr 1.2fr .9fr 1.15fr}
+.kb-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* cabeçalho */
+.kb-head{display:flex;align-items:center;gap:.8rem;padding:10px 12px 10px 24px;overflow:visible;flex-wrap:wrap;z-index:5}
+.kb-nav{display:flex;gap:4px;margin:0 auto;flex-wrap:nowrap}
+.kb-nav a,.kb-nav button{border:0;background:none;padding:.55rem .85rem;border-radius:999px;font:500 .93rem Lexend,sans-serif;color:#2A2227;text-decoration:none;cursor:pointer;transition:.2s;white-space:nowrap}
+.kb-nav a:hover,.kb-nav button:hover{color:var(--hot2)}
+.kb-nav .on{background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff!important;box-shadow:0 10px 18px -10px rgba(255,31,142,.9)}
+.kb-ic{display:flex;gap:8px;margin-left:auto}
+.kb-nav+.kb-ic{margin-left:0}
+.kb-search{flex-basis:100%;display:none;margin:2px 0 2px}
+.kb-search.open{display:block;animation:sIn .35s cubic-bezier(.16,1,.3,1)}
+@keyframes sIn{from{opacity:0;transform:translateY(-6px)}}
+.kb-search>label{display:flex;align-items:center;gap:.6rem;border-radius:999px;background:#FFF3F8;padding:0 1rem;color:#9A7A8A;border:1.5px solid #F7B5D3}
+.kb-search svg{width:18px;height:18px;flex:none}
+.kb-search input{border:0;background:none;outline:0;font:400 1rem Lexend,sans-serif;padding:.8rem 0;width:100%;color:#1A1218}
+
+/* barra fixa ao rolar */
+.kb-mini{position:fixed;left:0;right:0;top:10px;z-index:70;display:flex;justify-content:center;pointer-events:none;transform:translateY(-140%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.kb-mini.show{transform:none}
+.kb-mini-in{pointer-events:auto;width:min(1180px,94%);display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #F7D9E7;border-radius:999px;padding:7px 8px 7px 22px;box-shadow:0 18px 40px -20px rgba(176,16,94,.5)}
+.kb-mini .wm{font-size:1.75rem}
+.kb-mini .ib{width:40px;height:40px}
+
+/* hero */
+.kb-hero{min-height:392px;flex:1;display:flex}
+.kb-hero .slides{width:100%}
+.kb .slide.hs{min-height:392px;height:100%;display:block;position:relative;background:linear-gradient(100deg,#FFFFFF 0%,#FFF4F9 38%,#FFD6E9 100%);aspect-ratio:auto;overflow:hidden}
+.hs-tx{position:absolute;left:0;top:0;bottom:0;width:52%;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 0 40px 6.5%}
+.hs-l1{font:700 1.02rem Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.hs-l2{font:900 clamp(2.7rem,5.2vw,4.6rem)/.92 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.035em;color:#14101C;margin:.35rem 0 .55rem}
+.hs-l2 em{font-style:normal;background:linear-gradient(90deg,#FF2D93,#E0107A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs-sb{font:400 1.12rem/1.35 Lexend,sans-serif;color:#2A2227;max-width:440px;margin-bottom:1.25rem}
+.hs-cp{display:inline-flex;align-items:center;gap:.6rem;border:2px dashed var(--hot);color:var(--hot2);border-radius:12px;padding:.4rem .8rem;font-weight:700;letter-spacing:.12em;margin:-.4rem 0 1rem;background:#fff}
+.hs-cp small{font-size:.62rem;letter-spacing:.04em;font-weight:500;color:#7A6470}
+.hs-go{display:inline-flex;align-items:center;gap:.55rem;border-radius:999px;padding:.95rem 1.7rem;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;font:600 1.02rem Lexend,sans-serif;box-shadow:0 14px 28px -12px rgba(255,31,142,.9),0 0 0 6px rgba(255,31,142,.12)}
+.hs-go b{font-weight:500}
+.hs-media{position:absolute;right:0;top:0;bottom:0;width:62%;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.hs-media img,.hs-media video{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.hs-live{position:absolute;left:36%;top:16px;background:rgba(20,11,46,.72);color:#fff;font:600 .66rem Lexend,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;backdrop-filter:blur(6px)}
+.hs-wave{position:absolute;z-index:3;right:-17%;bottom:-62%;width:44%;height:130%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FF6BB5,#F0168A 60%,#C80B6C);transform:rotate(-18deg);box-shadow:-30px -10px 60px rgba(255,107,181,.35);opacity:.96}
+.hs-wave::before{content:"";position:absolute;inset:-9% -10% 20% -12%;border-radius:50%;background:rgba(255,120,190,.28);z-index:-1}
+.hs-neon{position:absolute;z-index:4;right:3.5%;top:8%;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.hs-neon svg{width:92px;height:84px;fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #FF4FAA) drop-shadow(0 0 22px #FF1F8E);animation:neon 3.2s ease-in-out infinite}
+.hs-neon b{font:400 1.75rem/0.95 "Permanent Marker",Montserrat,sans-serif;color:#1A1218;transform:rotate(-8deg);text-transform:uppercase;text-align:center;letter-spacing:.02em;margin-top:22px}
+.hs-neon b i{font-style:normal;color:#fff;font-size:.8em;margin-left:2px}
+@keyframes neon{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.55}50%{opacity:1}53%{opacity:.7}55%{opacity:1}}
+.hs-trio{position:absolute;right:20%;top:0;bottom:0;z-index:2;display:flex;align-items:flex-end;gap:12px;padding-bottom:0}
+.hs-trio img{width:132px;height:72%;object-fit:cover;object-position:center 20%;border-radius:80px 80px 18px 18px;border:5px solid #fff;box-shadow:0 18px 36px -18px rgba(120,10,60,.5)}
+.hs-trio img:nth-child(2){height:84%}
+.hs-trio img:nth-child(1),.hs-trio img:nth-child(3){margin-bottom:26px}
+.kb .slide.hs.f-natal,.kb .slide.hs.f-noite,.kb .slide.hs.f-preto{background:radial-gradient(800px 300px at 30% 120%,#5A1048 0,transparent 60%),linear-gradient(100deg,#140B2E,#2A0F3F 60%,#5A0E45)}
+.kb .slide.hs.f-natal .hs-l1,.kb .slide.hs.f-noite .hs-l1,.kb .slide.hs.f-preto .hs-l1{color:#FFB3D6}
+.kb .slide.hs.f-natal .hs-l2,.kb .slide.hs.f-noite .hs-l2,.kb .slide.hs.f-preto .hs-l2,.kb .slide.hs.f-natal .hs-sb,.kb .slide.hs.f-noite .hs-sb,.kb .slide.hs.f-preto .hs-sb{color:#fff}
+.kb .slide.hs.f-natal .hs-neon b,.kb .slide.hs.f-noite .hs-neon b,.kb .slide.hs.f-preto .hs-neon b{color:#fff}
+.kb .slide.hs.f-mar{background:linear-gradient(100deg,#FFE3F0,#FFC2DD 55%,#FF8CC3)}
+.kb .slide.hs.f-mar .hs-wave{background:radial-gradient(circle at 30% 30%,#2A0F3F,#140B2E)}
+.kb .slide.hs.f-mar .hs-neon b{color:#fff}
+.kb-hero .dots{bottom:18px;left:6.5%;right:auto;justify-content:flex-start}
+.kb-hero .dots button{background:rgba(26,18,24,.18)}
+.kb-hero .dots button.on{background:var(--hot);width:26px}
+.kb-hero .sl-ar{width:40px;height:40px;opacity:0;transition:.25s}
+.kb-hero:hover .sl-ar{opacity:1}
+
+/* categorias */
+.kb-cats{padding:18px 20px 20px}
+.kb-ct{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*10px)/5.25);gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:2px 2px 6px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.kb-ct::-webkit-scrollbar{display:none}
+.kb .ctl{border:0;background:linear-gradient(180deg,#FFF6FA,#FFE9F3);border-radius:18px;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:inset 0 0 0 1px #FBDDEB,0 10px 20px -16px rgba(176,16,94,.5);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.kb .ctl:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px #FF8DC3,0 18px 26px -16px rgba(255,31,142,.6)}
+.kb .ctl .ct-ph{width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:block;background:#FDE3EF}
+.kb .ctl .ct-ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.kb .ctl{scroll-snap-align:start}
+.kb .ctl b{font:500 .78rem Lexend,sans-serif;color:#2A2227;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.kb .ctl.promo .ct-ph{background:radial-gradient(circle at 50% 45%,#fff 0,#FFE4F1 70%);display:grid;place-items:center}
+.kb .ctl.promo .pc{width:62%;height:62%;font-size:0;background:url(img/mb/promo-tag.webp) center/contain no-repeat;mix-blend-mode:multiply;animation:tag 3s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes tag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* clube + look */
+.kb-duo{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;flex:1}
+.kb-clube{background:radial-gradient(400px 200px at 100% 0,#3A1660 0,transparent 70%),linear-gradient(135deg,#0B0828,#16103A);color:#fff;padding:16px 18px 18px;min-height:220px;border:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.kb-clube .cm{width:50%;max-width:190px;height:auto;position:relative;margin:0 0 0 -4px;transform:rotate(-4deg);filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));z-index:2}
+.kb-clube .masc{position:absolute;right:-6px;bottom:-4px;height:96%;width:auto;max-width:56%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 10px 24px rgba(255,31,142,.35));animation:masc 4s ease-in-out infinite;transform-origin:70% 100%}
+@keyframes masc{50%{transform:rotate(-2deg) translateY(-3px)}}
+.kb-clube p{position:relative;z-index:2;font-size:.78rem;line-height:1.35;color:#E9D9F2;max-width:54%;margin:auto 0 .2rem;text-shadow:0 1px 8px #0B0828}
+.kb-clube .kb-btn{position:relative;z-index:2;padding:.6rem 1.05rem;font-size:.82rem}
+.kb-look{background:linear-gradient(180deg,#FFE7F2,#FFC9E1);border:0;padding:18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem;justify-content:center}
+.kb-look h3{font:700 1.08rem/1.2 Montserrat,sans-serif;color:#2A0F24;margin:0}
+.kb-look .lk{display:flex;align-items:center;gap:4px}
+.kb-look .lk button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid #fff;overflow:hidden;cursor:pointer;box-shadow:0 8px 16px -8px rgba(176,16,94,.6);transition:transform .25s}
+.kb-look .lk button:hover{transform:scale(1.1) rotate(-4deg)}
+.kb-look .lk img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.kb-look .lk i{font-style:normal;font-weight:700;color:var(--hot2)}
+.kb-look .lk-p{font:800 1.3rem Montserrat,sans-serif;color:var(--hot2)}
+.kb-look .lk-p::before{content:"Look completo";display:block;font:500 .66rem Lexend,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A6A}
+.kb-look .kb-btn{padding:.6rem .95rem;font-size:.8rem;white-space:nowrap}
+
+/* mais pedidos + vantagens */
+.kb-col2{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:14px;min-width:0}
+.kb-top{padding:20px 20px 18px}
+.kb-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*14px)/3.55);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
+.kb-rail::-webkit-scrollbar{display:none}
+.mp{scroll-snap-align:start;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #F8E1EC,0 14px 26px -20px rgba(176,16,94,.55);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.mp:hover{transform:translateY(-5px);box-shadow:0 0 0 1.5px #FFB0D5,0 24px 34px -20px rgba(255,31,142,.6)}
+.mp-ph{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:#FCE6F0}
+.mp-ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s}
+.mp:hover .mp-ph img{transform:scale(1.06)}
+.mp-b{position:absolute;left:8px;top:8px;z-index:2;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;font:600 .68rem Lexend,sans-serif;padding:.28rem .65rem;border-radius:999px;box-shadow:0 6px 12px -6px rgba(255,31,142,.9)}
+.mp-h{position:absolute;right:8px;top:8px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1A1218;font-size:1.05rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.mp-h:hover{transform:scale(1.12)}.mp-h.on{color:var(--hot)}
+.mp-v{position:absolute;left:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(20,11,46,.7);color:#fff;font-size:.62rem;display:grid;place-items:center}
+.mp h4{font:500 .9rem/1.25 Lexend,sans-serif;color:#1A1218;margin:.7rem .75rem .35rem}
+.mp-f{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 .6rem .7rem .75rem;margin-top:auto}
+.mp-f span{display:flex;flex-direction:column;line-height:1.1}
+.mp-f s{font-size:.7rem;color:#9A8A92}
+.mp-f b{font:700 .95rem Montserrat,sans-serif;color:#1A1218;white-space:nowrap}
+.mp-add{border:0;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;font:600 .7rem Lexend,sans-serif;padding:.46rem .62rem;flex:none;border-radius:999px;cursor:pointer;white-space:nowrap}
+.kb-pills{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.kb .kb-pills .bf{display:flex!important;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 12px;box-shadow:var(--kb-sh);border:1px solid #FBE4EF;flex:1;opacity:1!important;transform:none!important;position:static!important;min-height:0;animation:none}
+.kb .kb-pills .bf svg{flex:none;width:40px;height:40px;padding:9px;border-radius:50%;background:#FFE6F1;color:var(--hot2);stroke-width:1.7}
+.kb .kb-pills .bf span{display:flex;flex-direction:column;line-height:1.15}
+.kb .kb-pills .bf b{font:600 .82rem Lexend,sans-serif;color:#1A1218}
+.kb .kb-pills .bf small{font-size:.68rem;color:#7A6470}
+
+/* estilo em cada detalhe */
+.kb-estilo{background:var(--navy);color:#fff;border:0;min-height:300px;display:flex;align-items:center}
+.kb-estilo img{position:absolute;right:0;top:0;height:100%;width:70%;object-fit:cover;object-position:center}
+.kb-estilo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0B0828 0%,#0B0828 34%,rgba(11,8,40,.78) 52%,rgba(11,8,40,.05) 100%)}
+.kb-estilo .es{position:relative;z-index:2;padding:30px 28px;max-width:62%}
+.kb-estilo h2{font:400 2rem/1.02 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 .8rem}
+.kb-estilo h2 b{font-weight:800}
+.kb-estilo p{font-size:.95rem;line-height:1.45;color:#E3DAF0;margin:0 0 1.3rem}
+
+/* linha de baixo */
+.kb-c .kb-card{min-height:170px}
+.kb-hor{background:radial-gradient(260px 200px at 105% 50%,#C2126F 0,transparent 70%),linear-gradient(120deg,#130A2C,#2A0D3B 70%,#6A0C4C);color:#fff;border:0;padding:22px 24px}
+.kb-hor::after{content:"♡";position:absolute;right:-6px;top:50%;transform:translateY(-50%) rotate(12deg);font:200 9rem/1 Lexend,sans-serif;color:rgba(255,100,180,.35)}
+.kb-hor h3{display:flex;align-items:center;gap:.65rem;font-size:1.08rem;font-weight:700;margin:0 0 .5rem}
+.kb-hor h3 i{width:34px;height:34px;border-radius:50%;border:2px solid var(--hot);color:var(--hot);display:grid;place-items:center}
+.kb-hor h3 i svg{width:18px;height:18px}
+.kb-hor p{position:relative;z-index:1;font-size:.88rem;line-height:1.45;color:#EBDDF3;margin:0 0 .55rem}
+.kb-open{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:600;color:#FFC3DF;margin-bottom:.8rem}
+.kb-open i{width:8px;height:8px;border-radius:50%;background:#FF6AAE}
+.kb-open.on{color:#9BF2C2}.kb-open.on i{background:#2EE08A;box-shadow:0 0 0 4px rgba(46,224,138,.2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(46,224,138,0)}}
+.kb-hor .kb-btn{position:relative;z-index:1;padding:.6rem 1.1rem;font-size:.85rem}
+.kb-hor .wi svg{width:17px;height:17px;display:block}
+.kb-map{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.kb-map .mapa{position:absolute;inset:0;width:100%;height:100%}
+.kb-map .pin{position:absolute;left:50%;top:22%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:.35rem .9rem .35rem .4rem;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);white-space:nowrap}
+.kb-map .pin i{width:30px;height:30px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite}
+.kb-map .pin i svg{width:17px;height:17px}
+.kb-map .pin b{font:600 .9rem Lexend,sans-serif;color:#1A1218}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.kb-addr{position:relative;z-index:1;font-size:.75rem;background:rgba(255,255,255,.88);padding:.2rem .6rem;border-radius:8px;color:#4A3A42;margin-bottom:8px}
+.kb-map .kb-btn{position:relative;z-index:1;margin-bottom:16px}
+.kb-aval{padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start}
+.kb-aval h3{display:flex;align-items:center;gap:.5rem;font-size:1.08rem;font-weight:700;color:#1A1218;margin:0 0 .4rem}
+.kb-aval h3 i{color:var(--hot);display:grid}.kb-aval h3 i svg{width:22px;height:22px}
+.st5{display:flex;gap:2px;font-size:1.6rem;line-height:1}
+.st5 span{color:#FFC21A;text-shadow:0 2px 6px rgba(255,194,26,.4);animation:star .6s backwards}
+.st5 span:nth-child(2){animation-delay:.08s}.st5 span:nth-child(3){animation-delay:.16s}.st5 span:nth-child(4){animation-delay:.24s}.st5 span:nth-child(5){animation-delay:.32s}
+@keyframes star{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.kb-aval p{font-size:.82rem;line-height:1.4;color:#6E5F67;margin:.45rem 0 .7rem}
+.kb-wa{display:flex;align-items:center;gap:16px;padding:20px 24px;text-decoration:none;color:#fff;border:0;background:radial-gradient(300px 160px at 0 0,#FF7AC0 0,transparent 70%),linear-gradient(120deg,#FF2D93,#E0107A 70%,#C40A69);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.kb-wa:hover{transform:translateY(-4px)}
+.kb-wa .wl{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;color:#25D366;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.35)}
+.kb-wa .wl svg{width:46px;height:46px}
+.kb-wa .wt{display:flex;flex-direction:column;gap:.4rem}
+.kb-wa .wt b{font:800 1.55rem/1.05 Montserrat,sans-serif}
+.kb-wa .wt small{font-size:.78rem;line-height:1.35;color:#FFE3F1}
+.kb-wa .go{flex:none;margin-left:auto;align-self:flex-start;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--hot2);display:grid;place-items:center;font-style:normal;font-size:1.2rem;font-weight:700;transition:transform .3s}
+.kb-wa:hover .go{transform:translateX(4px)}
+
+/* seções de catálogo */
+.kb-sec{padding:18px 0 0}
+.kb-sec>.kb-wrap>.kb-card{padding:24px 26px 28px}
+.kb .kb-chips{border:0;margin:0 0 20px;overflow-x:auto;scrollbar-width:none}
+.kb .kb-chips>div{display:flex;gap:8px;padding:2px}
+.kb .kb-chips .chip{border:1px solid #F4D3E2;background:#FFF7FB;padding:.55rem 1.1rem}
+.kb .kb-chips .chip.on{background:linear-gradient(135deg,var(--hot),var(--hot2));border-color:transparent}
+.kb .grid{grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.kb .card .ph{border-radius:18px;box-shadow:0 0 0 1px #F8E1EC,0 14px 26px -20px rgba(176,16,94,.55)}
+.kb .card .bdg.selo{background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;border-radius:999px}
+.kb .card h3{font-family:Lexend,sans-serif}
+.kb .rail{grid-auto-columns:calc((100% - 4*18px)/5);gap:18px}
+.kb-dark{background:linear-gradient(120deg,#0B0828,#1D0E3A 60%,#4A0B40);color:#fff;border:0}
+.kb-dark .kb-h h2{color:#fff}.kb-dark .kb-h h2 em{font-style:normal;color:#FF6AB4}.kb-dark .kb-h small{color:#CDBFE0}
+.kb-dark .kb-arr button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.kb-dark .stories{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
+.kb-dark .story small{color:#fff}
+.kb-how .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kb-how .step{background:linear-gradient(180deg,#FFF7FB,#FFEAF4);border-radius:20px;padding:18px;border:1px solid #FBDDEB;box-shadow:none}
+.kb-how .step i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;display:grid;place-items:center;font:800 .95rem Montserrat,sans-serif;font-style:normal;margin-bottom:.7rem}
+.kb-how .step h3{font-size:1rem;font-weight:700;margin:0 0 .3rem;color:#1A1218}
+.kb-how .step p{font-size:.85rem;line-height:1.45;color:#6E5F67;margin:0}
+.kb .faq{max-width:none}
+.kb .faq h2{font-size:1.28rem;color:var(--wine);margin-bottom:12px}
+
+/* rodapé */
+.kb-foot{position:relative;margin-top:30px;padding:36px 0 calc(26px + env(safe-area-inset-bottom));border:0;background:transparent;overflow:hidden;color:#6E5F67;font-size:.85rem}
+.kb-foot .waves{position:absolute;right:0;bottom:0;width:min(760px,70%);height:150px;z-index:0}
+.kb-foot .kb-wrap{position:relative;z-index:1}
+.kb-f1{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.kb-f1 .wm{font-size:2.5rem}
+.kb-f1 .ln{width:110px;height:1px;background:var(--hot)}
+.kb-foot .flinks{display:flex;gap:0;align-items:center}
+.kb-foot .flinks a,.kb-foot .flinks button{border:0;background:none;font:500 .95rem Lexend,sans-serif;color:#2A0F24;text-decoration:none;cursor:pointer;padding:0 1rem;border-left:1px solid #E7A6C6;line-height:1}
+.kb-foot .flinks>:first-child{border-left:0;padding-left:0}
+.kb-foot .soc{display:flex;gap:10px;margin-left:auto}
+.kb-foot .soc a{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -10px rgba(255,31,142,.9);transition:transform .25s}
+.kb-foot .soc a:hover{transform:translateY(-3px)}
+.kb-foot .soc svg{width:20px;height:20px}
+.kb-f2{display:grid;grid-template-columns:auto 1fr;gap:6px 2.5rem;margin-top:22px;padding-right:min(520px,40%);font-size:.8rem}
+.kb-f2 .nap{font-style:normal;line-height:1.5}
+.kb-f2 p{margin:0;line-height:1.5}
+.kb-f2>span{grid-column:1/-1}
+.kb-f2 a{color:#B60463}
+
+.kb .wa-float{bottom:22px}
+.kb .badge-sp{bottom:22px}
+
+/* tablet */
+@media(max-width:1180px){
+  .kb-a,.kb-b{grid-template-columns:1fr}
+  .kb-duo{grid-template-columns:1.4fr 1fr}
+  .kb-c{grid-template-columns:1fr 1fr}
+  .kb .grid{grid-template-columns:repeat(4,1fr)}
+  .kb .rail{grid-auto-columns:calc((100% - 3*18px)/4)}
+}
+@media(max-width:900px){
+  .kb-head .kb-nav{display:none}
+  .kb-mini .kb-nav{display:none}
+  .kb-col2{grid-template-columns:1fr}
+  .kb-pills{display:grid;grid-template-columns:repeat(4,1fr)}
+  .kb .kb-pills .bf{border-radius:18px}
+  .kb-rail{grid-auto-columns:calc((100% - 2*14px)/3)}
+  .kb .grid{grid-template-columns:repeat(3,1fr)}
+  .kb-how .steps{grid-template-columns:1fr 1fr}
+}
+/* celular */
+@media(max-width:640px){
+  .kb-wrap{width:93%}
+  .kb-row,.kb-col{gap:14px}.kb-row{margin-top:14px}
+  .kb-head{padding:8px 8px 8px 18px;gap:.5rem;border-radius:22px}
+  .kb-head .wm{font-size:1.95rem}
+  .kb-head .ib{width:40px;height:40px}
+  .kb-mini{top:8px}.kb-mini-in{padding:5px 6px 5px 16px}.kb-mini .wm{font-size:1.55rem}.kb-mini .ib{width:38px;height:38px}
+  .kb-hero,.kb .slide.hs{min-height:0}
+  .kb .slide.hs{aspect-ratio:4/5}
+  .hs-tx{width:60%;padding:22px 0 46px 20px;justify-content:flex-start}
+  .hs-l1{font-size:.68rem;letter-spacing:.2em}
+  .hs-l2{font-size:2.55rem;margin:.3rem 0 .5rem}
+  .hs-sb{font-size:.84rem;max-width:168px;margin-bottom:.9rem;text-shadow:0 0 12px #fff}
+  .mp-f{flex-direction:column;align-items:stretch;gap:6px}.mp-add{width:100%}
+  .hs-go{padding:.75rem 1.15rem;font-size:.86rem}
+  .hs-media{width:74%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+  .hs-wave{width:70%;height:60%;right:-26%;bottom:-24%}
+  .hs-neon{right:4%;top:auto;bottom:9%;transform:scale(.7);transform-origin:100% 100%}
+  .hs-neon b{margin-top:12px}
+  .hs-live{left:auto;right:12px;bottom:auto;top:12px}
+  .hs-trio{right:-6%;gap:8px;align-items:flex-end}
+  .hs-trio img{width:86px;height:56%}.hs-trio img:nth-child(2){height:66%}
+  .hs-trio img:nth-child(1){display:none}
+  .kb-cats{padding:16px 14px}
+  .kb-ct{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 6px;scroll-snap-type:x mandatory}
+  .kb-ct::-webkit-scrollbar{display:none}
+  .kb .ctl{flex:0 0 96px;scroll-snap-align:start}
+  .kb-duo{grid-template-columns:1fr;gap:14px}
+  .kb-clube{min-height:230px}
+  .kb-clube .cm{width:58%}
+  .kb-look{flex-direction:row;flex-wrap:wrap;text-align:left;justify-content:space-between;padding:16px 18px}
+  .kb-look h3{flex-basis:100%;font-size:1.05rem}
+  .kb-look .lk button{width:56px;height:56px}
+  .kb-top{padding:16px 14px}
+  .kb-h h2{font-size:1.08rem}.kb-ico{width:36px;height:36px}
+  .kb-h .kb-arr{display:none}
+  .kb-rail{grid-auto-columns:46%;margin:0 -14px;padding:4px 14px 8px}
+  .kb-pills{grid-template-columns:1fr 1fr;gap:10px}
+  .kb .kb-pills .bf{padding:8px 10px}
+  .kb .kb-pills .bf svg{width:34px;height:34px;padding:7px}
+  .kb-estilo{min-height:330px;align-items:flex-end}
+  .kb-estilo img{width:100%;height:62%;top:0}
+  .kb-estilo::before{background:linear-gradient(180deg,rgba(11,8,40,0) 20%,rgba(11,8,40,.85) 50%,#0B0828 64%)}
+  .kb-estilo .es{max-width:none;padding:22px}
+  .kb-estilo h2{font-size:1.65rem}
+  .kb-c{grid-template-columns:1fr}
+  .kb-c .kb-card{min-height:150px}
+  .kb-map{min-height:200px!important}
+  .kb-wa .wl{width:62px;height:62px}.kb-wa .wl svg{width:36px;height:36px}
+  .kb-wa .wt b{font-size:1.3rem}
+  .kb-sec>.kb-wrap>.kb-card{padding:18px 14px 20px}
+  .kb .grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .kb .rail{grid-auto-columns:46%}
+  .kb-how .steps{grid-template-columns:1fr}
+  .kb-f1{gap:1rem}
+  .kb-f1 .ln{display:none}
+  .kb-foot .flinks{flex-wrap:wrap;row-gap:.6rem}
+  .kb-foot .soc{margin-left:0}
+  .kb-f2{grid-template-columns:1fr;padding-right:0;padding-bottom:90px}
+  .kb-foot .waves{width:100%;height:110px}
+}
+@media(prefers-reduced-motion:reduce){.hs-neon svg,.kb .ctl.promo .pc,.kb-map .pin i,.st5 span,.kb-open.on i{animation:none}}
 </style>
 </head>
-<body>
+<body class="kb">
 
 <div class="demo-bar">Site de demonstração criado pela <b>StayPulse</b> para a Kah Modas · preços ilustrativos</div>
-<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+<div hidden><div id="mq"></div><div id="faixas"></div><div id="bdots"></div><span id="cartT"></span></div>
+<div class="kb-bg" aria-hidden="true"><div class="kb-blob b1"></div><div class="kb-blob b2"></div></div>
 
-<header>
-  <div class="wrap hd">
-    <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="#" aria-label="Kah Modas">
-      <img src="img/logo.webp" alt="Logo Kah Modas" width="54" height="54">
-      <span><b class="wm">Kah <em>Modas</em><i>♡</i></b><small>Moda que marca</small></span>
-    </a>
-    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="q" placeholder="Olá, o que você procura?" aria-label="Buscar"></label>
-    <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN"></span></span>
-      <span><b>Meu pedido</b><small id="cartT">R$ 0,00</small></span>
-    </button>
+<div class="kb-mini" id="kbMini">
+  <div class="kb-mini-in">
+    <a href="#" aria-label="Kah Modas, voltar ao topo"><span class="wm">Kah <em>Modas</em><i>♡</i></span></a>
+    <nav class="kb-nav sm" aria-label="Seções"><button data-goto="Lançamentos">Novidades</button><button data-goto="Vestidos">Vestidos</button><button data-goto="Conjuntos">Conjuntos</button><button data-goto="Promoções">Promoções</button></nav>
+    <div class="kb-ic"><button class="ib js-srch" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="ib js-cart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n js-cartn"></span></button><button class="ib js-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
-  <div class="m-search"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="q" placeholder="Olá, o que você procura?" aria-label="Buscar"></label></div>
-  <nav class="cats"><div class="wrap" id="cats"></div></nav>
-</header>
+</div>
 
-<section class="slider" id="slider" aria-label="Destaques da loja">
-  <div class="slides" id="slides"></div>
-  <button class="sl-ar p" id="slP" aria-label="Anterior">‹</button><button class="sl-ar n" id="slN" aria-label="Próximo">›</button>
-  <div class="dots" id="dots"></div>
-</section>
-<section class="benef"><div class="wrap" id="benef"></div><div class="bdots" id="bdots"></div></section>
+<main class="kb-main">
+<div class="kb-wrap">
 
-<section class="cat-tiles"><div class="wrap">
-  <div class="ct-h"><h2><i class="ico">♡</i>Categorias</h2><button class="lnk" data-goto="Lançamentos">Ver todas →</button></div>
-  <div class="ct-row" id="catTiles"></div>
-</div></section>
-
-<section class="intro"><div class="wrap">
-  <h1>Moda feminina que marca <em>o seu estilo</em></h1>
-  <p>Vestidos, conjuntos, croppeds, shorts, saias e tênis com novidades toda semana. Cada peça com vídeo para você ver o caimento de verdade. Loja na Dom Bosco, 375 e envio para todo o Brasil.</p>
-</div></section>
-
-<section class="stories" aria-label="Vídeos em destaque"><div class="wrap" id="stories"></div></section>
-
-<section aria-label="Categorias em destaque"><div class="wrap faixas" id="faixas"></div></section>
-
-<section class="sec" id="promocoes">
-  <div class="wrap">
-    <div class="sec-h">
-      <div><h2>Promoções <span class="serif" style="color:var(--promo)">do dia</span></h2><p>Atualizadas toda manhã. Corre que acaba!</p></div>
-      <div class="arrows"><button data-rail="railPromo" data-d="-1" aria-label="Anterior">←</button><button data-rail="railPromo" data-d="1" aria-label="Próximo">→</button></div>
+<div class="kb-row kb-a">
+  <div class="kb-col">
+    <header class="kb-head kb-card" id="topo">
+      <a href="#" aria-label="Kah Modas"><span class="wm">Kah <em>Modas</em><i>♡</i></span></a>
+      <nav class="kb-nav" aria-label="Seções"><a class="on" href="#">Início</a><button data-goto="Lançamentos">Novidades</button><button data-goto="Vestidos">Vestidos</button><button data-goto="Conjuntos">Conjuntos</button><a href="#contato">Contato</a></nav>
+      <div class="kb-ic">
+        <button class="ib js-srch" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="ib" id="openCart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN"></span></button>
+        <button class="ib" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+      <div class="kb-search" id="kbSearch"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="q" placeholder="Olá, o que você procura? Ex.: vestido vermelho" aria-label="Buscar peças"></label></div>
+    </header>
+    <section class="kb-hero kb-card slider" id="slider" aria-label="Destaques da loja">
+      <div class="slides" id="slides"></div>
+      <button class="sl-ar p" id="slP" aria-label="Anterior">‹</button><button class="sl-ar n" id="slN" aria-label="Próximo">›</button>
+      <div class="dots" id="dots"></div>
+    </section>
+  </div>
+  <div class="kb-col">
+    <section class="kb-cats kb-card" aria-label="Categorias">
+      <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></i>Categorias</h2><button class="kb-lnk" data-goto="Lançamentos">Ver todas <b>→</b></button></div>
+      <div class="kb-ct" id="catTiles"></div>
+    </section>
+    <div class="kb-duo">
+      <section class="kb-clube kb-card" id="sobre" aria-label="Clube das Mais+">
+        <img class="masc" src="img/mb/mascote.webp" alt="" aria-hidden="true" width="428" height="564">
+        <img class="cm" src="img/mb/clube-mais.webp" alt="Clube das Mais+" width="888" height="224">
+        <p>Novidades em primeira mão, cupons e reserva de peças pelo WhatsApp.</p>
+        <a class="kb-btn js-clube" target="_blank" rel="noopener" href="#">Quero participar <b>→</b></a>
+      </section>
+      <section class="kb-look kb-card" aria-label="Monte seu look">
+        <h3>Monte seu<br>look completo:</h3>
+        <div class="lk" id="lookThumbs"></div>
+        <b class="lk-p" id="lookPreco"></b>
+        <button class="kb-btn" id="lookBtn">Montar look <b>→</b></button>
+      </section>
     </div>
-    <div class="rail" id="railPromo"></div>
   </div>
-</section>
+</div>
 
-<section class="sec" id="produtos" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-h"><div><h2 id="gridTitle">Lançamentos</h2><p id="gridSub">As novidades que acabaram de chegar na Kah.</p></div></div>
+<div class="kb-row kb-b">
+  <div class="kb-col2">
+    <section class="kb-top kb-card" aria-label="Os mais pedidos">
+      <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i><span>Os Mais Pedidos<small>Os looks mais desejados e as maiores tendências da nossa loja.</small></span></h2>
+        <div class="kb-arr"><button data-rail="railTop" data-d="-1" aria-label="Anterior">‹</button><button data-rail="railTop" data-d="1" aria-label="Próximo">›</button></div></div>
+      <div class="kb-rail" id="railTop"></div>
+    </section>
+    <aside class="kb-pills" id="benef" aria-label="Vantagens da loja"></aside>
+  </div>
+  <section class="kb-estilo kb-card" aria-label="Nossa loja">
+    <img src="img/mb/loja.webp" alt="Interior de loja de moda feminina rosa com araras de vestidos" loading="lazy" width="760" height="715">
+    <div class="es"><h2><b>Estilo</b> em<br>cada detalhe</h2><p>Do atendimento ao look perfeito: provador rosa, novidades toda semana e aquele carinho de quem escolhe cada peça para você.</p><a class="kb-btn ghost" href="#contato">Conheça nossa loja <b>→</b></a></div>
+  </section>
+</div>
+
+<div class="kb-row kb-c" id="contato">
+  <section class="kb-hor kb-card" aria-label="Horário">
+    <h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Horário de Atendimento</h3>
+    <p>Seg a sex: 10:30–12:30 e 14:00–20:00<br>Sábado: 14:00–20:00<br>Domingo: fechado</p>
+    <span class="kb-open" id="abertoAgora"></span>
+    <a class="kb-btn js-wa" target="_blank" rel="noopener" href="#"><span class="wi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></span>Fale conosco <b>→</b></a>
+  </section>
+  <section class="kb-map kb-card" aria-label="Localização">
+    <svg class="mapa" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="200" fill="#EEF0F4"/>
+<path d="M0 168c60-10 120 8 190-2s140-30 210-18v52H0z" fill="#D7E9F7"/>
+<rect x="24" y="22" width="70" height="44" rx="6" fill="#D6EBCF"/><rect x="292" y="96" width="62" height="40" rx="6" fill="#D6EBCF"/><rect x="190" y="18" width="40" height="28" rx="5" fill="#D6EBCF"/>
+<g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 92 410 60" stroke-width="10"/><path d="M-10 132 410 104" stroke-width="7"/><path d="M110 -10 150 210" stroke-width="8"/><path d="M250 -10 230 210" stroke-width="7"/><path d="M330 -10 350 210" stroke-width="6"/><path d="M40 -10 70 210" stroke-width="5"/><path d="M-10 40 410 22" stroke-width="5"/></g>
+<path d="M-10 150 410 30" stroke="#F8E3A3" stroke-width="9" stroke-linecap="round"/>
+<g fill="#E3E6EC"><rect x="160" y="60" width="54" height="24" rx="3"/><rect x="262" y="40" width="50" height="20" rx="3"/><rect x="76" y="100" width="28" height="22" rx="3"/><rect x="170" y="112" width="44" height="26" rx="3"/></g>
+</svg>
+    <span class="pin"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i><b>Kah Modas</b></span>
+    <span class="kb-addr" id="addr">Rua Dom Bosco, 375 – Rio Grande – RS</span>
+    <a class="kb-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kah%20Modas%20Rua%20Dom%20Bosco%20375%20Rio%20Grande%20RS">Ver localização <b>→</b></a>
+  </section>
+  <section class="kb-aval kb-card" aria-label="Avaliações">
+    <h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i>Avaliações</h3>
+    <div class="st5" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <p>Comprou com a gente? Conta como foi e ajude outras clientes a escolher.</p>
+    <a class="kb-lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kah%20Modas%20Rua%20Dom%20Bosco%20375%20Rio%20Grande%20RS">Avaliar no Google <b>→</b></a>
+  </section>
+  <a class="kb-wa kb-card js-wa" target="_blank" rel="noopener" href="#">
+    <span class="wl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></span>
+    <span class="wt"><b>Chama no<br>WhatsApp</b><small>Tire suas dúvidas, faça seu pedido e receba atendimento exclusivo!</small></span>
+    <i class="go">→</i>
+  </a>
+</div>
+</div>
+
+<section class="kb-sec" id="produtos">
+  <div class="kb-wrap"><div class="kb-card kb-cat">
+    <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></i><span><span id="gridTitle">Lançamentos</span><small id="gridSub">As novidades que acabaram de chegar na Kah.</small></span></h2></div>
+    <nav class="cats kb-chips" aria-label="Categorias"><div id="cats"></div></nav>
     <div class="grid" id="grid"></div>
-  </div>
+  </div></div>
 </section>
 
-<section class="sec" id="videos">
-  <div class="wrap">
-    <div class="sec-h">
-      <div><h2>Provador <span class="serif" style="color:var(--teal)">Kah Modas</span></h2><p>Veja as peças no corpo antes de comprar.</p></div>
-      <div class="arrows"><button data-rail="vids" data-d="-1" aria-label="Anterior">←</button><button data-rail="vids" data-d="1" aria-label="Próximo">→</button></div>
-    </div>
+<section class="kb-sec" id="promocoes">
+  <div class="kb-wrap"><div class="kb-card kb-promo">
+    <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span>Promoções do dia<small>Atualizadas toda manhã. Corre que acaba!</small></span></h2>
+      <div class="kb-arr"><button data-rail="railPromo" data-d="-1" aria-label="Anterior">‹</button><button data-rail="railPromo" data-d="1" aria-label="Próximo">›</button></div></div>
+    <div class="rail" id="railPromo"></div>
+  </div></div>
+</section>
+
+<section class="kb-sec" id="videos">
+  <div class="kb-wrap"><div class="kb-card kb-dark">
+    <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m11 9 3 2-3 2z" fill="currentColor"/></svg></i><span>Provador <em>Kah Modas</em><small>Veja as peças no corpo antes de comprar.</small></span></h2>
+      <div class="kb-arr"><button data-rail="vids" data-d="-1" aria-label="Anterior">‹</button><button data-rail="vids" data-d="1" aria-label="Próximo">›</button></div></div>
+    <div class="stories" id="stories"></div>
     <div class="vids" id="vids"></div>
-  </div>
+  </div></div>
 </section>
 
-<section class="sec" id="sobre" style="padding-bottom:10px"><div class="wrap kah-duo">
-  <div class="clube"><div class="cl-in"><span class="cl-k">Exclusivo para clientes</span><h2>Clube das <b>Mais+</b></h2><p>Novidades em primeira mão, cupons e reservas de peças pelo WhatsApp.</p><a class="btn btn-pink js-clube" target="_blank" rel="noopener">Quero participar →</a></div></div>
-  <div class="estilo"><div class="es-in"><h2>Estilo em cada detalhe</h2><p id="sobreTx"></p><a class="btn btn-line-w" href="#box">Conheça nossa loja →</a></div></div>
-</div></section>
-
-<section class="sec" id="como-comprar">
-  <div class="wrap how">
-    <h2 style="font-size:clamp(1.7rem,3.6vw,2.5rem)">Como comprar <span class="serif" style="color:var(--teal)">pelo site</span></h2>
+<section class="kb-sec" id="como-comprar">
+  <div class="kb-wrap"><div class="kb-card kb-how">
+    <div class="kb-h"><h2><i class="kb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><span>Como comprar pelo site<small>Simples como mandar uma mensagem.</small></span></h2></div>
     <div class="steps">
-      <div class="step"><i>1</i><h3>Escolha as peças</h3><p>Navegue pelas promoções e lançamentos e escolha cores e tamanhos.</p></div>
-      <div class="step"><i>2</i><h3>Veja o vídeo</h3><p>Cada peça tem vídeo: confira o caimento, a cor e escolha o tamanho.</p></div>
-      <div class="step"><i>3</i><h3>Envie pelo WhatsApp</h3><p>Seu pedido chega pronto para nós, com peças, tamanhos e total.</p></div>
-      <div class="step"><i>4</i><h3>Combinamos o resto</h3><p>Pague no site com Pix ou cartão, ou finalize pelo WhatsApp. Enviamos para todo o Brasil.</p></div>
+      <div class="step"><i>1</i><h3>Escolha as peças</h3><p>Veja o vídeo ou as fotos, escolha a cor e o tamanho.</p></div>
+      <div class="step"><i>2</i><h3>Calcule a entrega</h3><p>Correios pelo CEP, motoboy no seu bairro, hidroviária ou retirada na loja.</p></div>
+      <div class="step"><i>3</i><h3>Pague como preferir</h3><p>Pix ou cartão em até 6x no site, ou finalize pelo WhatsApp.</p></div>
+      <div class="step"><i>4</i><h3>Receba e arrase</h3><p>A gente separa com carinho e avisa quando sair para entrega.</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="sec" id="perguntas" style="padding-top:0">
-  <div class="wrap faq"><!--SSR:FAQ--><h2>Perguntas <span class="serif" style="color:var(--teal)">frequentes</span></h2>
+<section class="kb-sec" id="perguntas">
+  <div class="kb-wrap"><div class="kb-card faq"><!--SSR:FAQ--><h2>Perguntas <span class="serif" style="color:var(--teal)">frequentes</span></h2>
 <details open><summary>Vocês enviam para todo o Brasil?</summary><p>Sim! O frete pelos Correios é calculado pelo seu CEP no carrinho. Na cidade entregamos por motoboy, com valor por bairro, e para São José do Norte pela hidroviária.</p></details>
 <details><summary>Como posso pagar?</summary><p>No site, com Pix ou cartão em até 6x pelo Mercado Pago. Se preferir, envie o pedido pelo WhatsApp e combinamos o pagamento.</p></details>
 <details><summary>Onde fica a loja física?</summary><p>Na Rua Dom Bosco, 375. Atendemos de segunda a sexta das 10:30 às 12:30 e das 14:00 às 20:00, e aos sábados das 14:00 às 20:00.</p></details>
 <details><summary>Como sei se a peça vai servir?</summary><p>Cada peça tem vídeo no provador e a descrição diz até qual numeração veste. Na dúvida, chame no WhatsApp que a gente te ajuda.</p></details>
-<details><summary>O que é o Clube das Mais+?</summary><p>É o grupo das clientes da Kah: novidades em primeira mão, cupons e reserva de peças.</p></details><!--/SSR:FAQ--></div>
+<details><summary>O que é o Clube das Mais+?</summary><p>É o grupo das clientes da Kah: novidades em primeira mão, cupons e reserva de peças.</p></details><!--/SSR:FAQ--></div></div>
 </section>
+</main>
 
-<section class="sec" id="box" style="padding-top:0">
-  <div class="wrap box">
-    <div class="info">
-      <h2>Venha conhecer <span class="serif" style="color:var(--teal)">nossa loja</span></h2>
-      <p class="onde"><b>Rua Dom Bosco, 375 · Rio Grande – RS</b></p>
-      <p class="hora"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a sex: 10:30–12:30 e 14:00–20:00 · Sáb: 14:00–20:00</p>
-      <p>Vem provar os looks no nosso provador rosa e conhecer o mural do Clube das Mais+.</p>
-      <div class="addr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="addr">Rua Dom Bosco, 375 – Rio Grande – RS</span></div>
-      <div class="ctas">
-        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kah%20Modas%20Rua%20Dom%20Bosco%20375%20Rio%20Grande%20RS">Como chegar</a>
-        <a class="btn btn-line js-ig" target="_blank" rel="noopener" href="#">Instagram @kahmodasrg</a>
-      </div>
-    </div>
-    <div class="pic store"><img src="img/mural.webp" alt="Mural do Clube das Mais+ na loja da Kah Modas" loading="lazy"></div>
+<footer class="kb-foot">
+  <svg class="waves" viewBox="0 0 700 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160C120 70 230 40 360 70s220 20 340-60v150z" fill="#F9B7D6"/><path d="M140 160c90-60 200-80 320-50s170 0 240-40v90z" fill="#F06AAE"/><path d="M330 160c80-40 180-50 250-30s90-10 120-30v60z" fill="#E8147F"/></svg>
+  <div class="kb-wrap kb-f1">
+    <a href="#" aria-label="Kah Modas, voltar ao topo"><span class="wm">Kah <em>Modas</em><i>♡</i></span></a>
+    <span class="ln" aria-hidden="true"></span>
+    <nav class="flinks" aria-label="Links"><button data-goto="Lançamentos">Novidades</button><button data-goto="Vestidos">Vestidos</button><button data-goto="Conjuntos">Conjuntos</button><a href="#contato">Contato</a></nav>
+    <div class="soc"><a class="js-ig" target="_blank" rel="noopener" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="js-wa" target="_blank" rel="noopener" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kah%20Modas%20Rua%20Dom%20Bosco%20375%20Rio%20Grande%20RS" aria-label="Como chegar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></div>
   </div>
-</section>
-
-<footer>
-  <div class="wrap">
+  <div class="kb-wrap kb-f2">
     <!--SSR:NAP--><address class="nap"><b>Kah Modas</b> · Moda feminina<br>Rua Dom Bosco, 375 – Rio Grande – RS<br>Instagram <a href="https://www.instagram.com/kahmodasrg/">@kahmodasrg</a></address><!--/SSR:NAP-->
-    <nav class="flinks" aria-label="Links"><a href="#perguntas">Perguntas frequentes</a><a href="#box">Como chegar</a></nav>
-    <span>© <span id="ano">2026</span> Kah Modas · Rio Grande – RS</span>
-    <span><a class="js-ig" target="_blank" rel="noopener" href="#">@kahmodasrg</a> · <a class="js-wa" target="_blank" rel="noopener" href="#">WhatsApp</a></span>
-    <span class="sp">Site por <a href="https://staypulse.com.br" target="_blank" rel="noopener">StayPulse</a></span>
+    <p id="sobreTx"></p>
+    <span>© <span id="ano">2026</span> Kah Modas · Rio Grande – RS · <a href="https://staypulse.com.br" target="_blank" rel="noopener">Site por StayPulse</a></span>
   </div>
 </footer>
 
@@ -857,7 +1256,7 @@ function card(p) {
     <div class="ph">
       <div class="badges">${p.selo && !esg ? `<span class="bdg selo">${esc(p.selo)}</span>` : ''}${p.promo && !esg ? '<span class="bdg promo">Promo</span>' : ''}${off && !esg ? `<span class="bdg off">-${off}%</span>` : ''}${esg ? '<span class="bdg esg">Esgotado</span>' : ''}</div>
       <img src="${f[0]}" alt="${esc(p.nome)} · ${esc(p.categoria)}" loading="lazy" width="412" height="400">${f[1] ? `<img src="${f[1]}" alt="${esc(p.nome)}, outra foto" loading="lazy">` : ''}
-      ${p.video ? '<span class="vbad" aria-hidden="true">▶ vídeo</span>' : ''}${esg ? '' : '<button class="quick" tabindex="-1">Ver vídeo e tamanhos</button>'}
+      ${p.video ? '<span class="vbad" aria-hidden="true">▶ vídeo</span>' : ''}${esg ? '' : `<button class="quick" tabindex="-1">${p.video ? 'Ver vídeo e tamanhos' : 'Ver fotos e tamanhos'}</button>`}
     </div>
     <span class="cat" style="margin-top:.8rem">${esc(p.categoria)}</span>
     <h3 style="margin-top:.2rem">${esc(p.nome)}</h3>
@@ -917,13 +1316,14 @@ const BN = (DB.banners || []).filter(b => b.ativo);
 let si = 0, st = null;
 const CLAROS = ['#FFFFFF', '#DA99AF'];
 const dstAttr = b => b.corTx ? ` dst${CLAROS.includes(b.corTx) ? ' dst-claro' : ''}" style="--dst:${esc(b.corTx)}` : '';
-const bnTexto = b => `<span class="tx"><span class="l1">${esc(b.l1)}</span><span class="l2">${esc(b.l2)}</span>${b.sub ? `<span class="sb">${esc(b.sub)}</span>` : ''}${b.cupom ? `<span class="cp">${esc(b.cupom)} <small>use no carrinho</small></span><br>` : ''}<span class="go">${esc(b.botao || 'Compre agora')} ›</span></span>`;
-const bnHTML = b => b.pronta ? `<button class="slide pronta" data-c="${esc(b.cat)}" data-cup="${esc(b.cupom)}"><img src="${esc(b.img)}" alt="${esc((b.l1 || '') + ' ' + (b.l2 || ''))}"></button>` :
-  b.modelo === 'vitrine' ? `<button class="slide vit f-${esc(b.fundo || 'natal')}${dstAttr(b)}" data-c="${esc(b.cat)}" data-cup="${esc(b.cupom)}">${bnTexto(b)}
-    <span class="tela"><span class="trio">${(b.imgs && b.imgs.length ? b.imgs : [b.img]).slice(0, 3).map((im, k) => `<img src="${esc(im)}" alt="${esc((b.l2 || 'Look') + ' ' + (k + 1))}"${k ? ' loading="lazy"' : ''}>`).join('')}</span></span></button>` :
-  `<button class="slide f-${esc(b.fundo || 'tif')}${dstAttr(b)}" data-c="${esc(b.cat)}" data-cup="${esc(b.cupom)}"><span class="dec" style="width:300px;height:300px;right:-80px;top:-80px;background:rgba(255,255,255,.35)"></span><span class="dec" style="width:160px;height:160px;left:40%;bottom:-60px;background:rgba(255,255,255,.3)"></span>
-    <span class="arch">${b.video ? `<video src="${esc(b.video)}" poster="${esc(b.img)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc((b.l1 || '') + ' ' + (b.l2 || ''))}"></video><span class="live">● vídeo</span>` : `<img src="${esc(b.img)}" alt="${esc((b.l1 || '') + ' ' + (b.l2 || ''))}">`}</span>
-    ${bnTexto(b)}</button>`;
+const l2HTML = s => { const w = String(s || '').trim().split(/\s+/); return w.length > 1 ? esc(w.slice(0, -1).join(' ')) + ' <em>' + esc(w[w.length - 1]) + '</em>' : '<em>' + esc(s) + '</em>'; };
+const bnTexto = b => `<span class="hs-tx"><span class="hs-l1">${esc(b.l1)}</span><span class="hs-l2">${l2HTML(b.l2)}</span>${b.sub ? `<span class="hs-sb">${esc(b.sub)}</span>` : ''}${b.cupom ? `<span class="hs-cp">${esc(b.cupom)} <small>use no carrinho</small></span>` : ''}<span class="hs-go">${esc(b.botao || 'Compre agora')} <b>→</b></span></span>`;
+const NEON = '<span class="hs-neon" aria-hidden="true"><svg viewBox="0 0 100 92"><path d="M50 84C20 62 6 46 6 28A21 21 0 0 1 50 19a21 21 0 0 1 44 9c0 18-14 34-44 56z"/></svg><b>Kah<br>Modas<i>♡</i></b></span>';
+const altBn = b => esc(((b.l1 || '') + ' ' + (b.l2 || '')).trim());
+const bnHTML = b => b.pronta ? `<button class="slide pronta" data-c="${esc(b.cat)}" data-cup="${esc(b.cupom)}"><img src="${esc(b.img)}" alt="${altBn(b)}"></button>` :
+  `<button class="slide hs ${b.modelo === 'vitrine' ? 'hs-vit' : 'hs-one'} f-${esc(b.fundo || 'pink')}${dstAttr(b)}" data-c="${esc(b.cat)}" data-cup="${esc(b.cupom)}">${bnTexto(b)}<span class="hs-wave" aria-hidden="true"></span>` +
+  (b.modelo === 'vitrine' ? `<span class="hs-trio">${(b.imgs && b.imgs.length ? b.imgs : [b.img]).slice(0, 3).map((im, k) => `<img src="${esc(im)}" alt="${esc((b.l2 || 'Look') + ' ' + (k + 1))}"${k ? ' loading="lazy"' : ''}>`).join('')}</span>` :
+   `<span class="hs-media">${b.video ? `<video src="${esc(b.video)}" poster="${esc(b.img)}" autoplay muted loop playsinline preload="metadata" aria-label="${altBn(b)}"></video><span class="hs-live">● vídeo</span>` : `<img src="${esc(b.img)}" alt="${altBn(b)}">`}</span>`) + `${NEON}</button>`;
 function slideTo(i) { if (!BN.length) return; si = (i + BN.length) % BN.length; $('slides').style.transform = `translateX(-${si * 100}%)`; $('dots').querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === si)); clearTimeout(st); st = setTimeout(() => slideTo(si + 1), 5500); }
 if (BN.length) {
   $('slides').innerHTML = BN.map(bnHTML).join('');
@@ -939,7 +1339,7 @@ if (BN.length) {
 } else $('slider').style.display = 'none';
 
 /* benefícios */
-const ICO = { card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>', pix: '<path d="m12 3 4 4-4 4-4-4zM12 13l4 4-4 4-4-4zM3 12l4-4 4 4-4 4zM13 12l4-4 4 4-4 4z"/>', truck: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>', box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
+const ICO = { gem: '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/>', lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/>', card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>', pix: '<path d="m12 3 4 4-4 4-4-4zM12 13l4 4-4 4-4-4zM3 12l4-4 4 4-4 4zM13 12l4-4 4 4-4 4z"/>', truck: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>', box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
 $('benef').innerHTML = (C.beneficios || []).map(([i, t, d], k) => `<div class="bf ${k ? '' : 'on'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[i] || ICO.box}</svg><span><b>${esc(t)}</b><small>${esc(d)}</small></span></div>`).join('');
 $('bdots').innerHTML = (C.beneficios || []).map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('');
 let bi = 0; setInterval(() => { const a = $('benef').children, d = $('bdots').children; if (!a.length) return; a[bi].classList.remove('on'); d[bi].classList.remove('on'); bi = (bi + 1) % a.length; a[bi].classList.add('on'); d[bi].classList.add('on'); }, 3200);
@@ -957,6 +1357,61 @@ $('burger').onclick = () => openLayer('side');
 /* rails */
 document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => { const r = $(b.dataset.rail); r.scrollBy({ left: +b.dataset.d * r.clientWidth * .8, behavior: 'smooth' }); }));
 
+
+/* ===== home bento (Kah) ===== */
+(() => {
+  /* os mais pedidos */
+  const favs = new Set(JSON.parse(localStorage.getItem('kah-favs') || '[]'));
+  const top = visiveis.filter(p => p.status === 'publicado').sort((a, b) => (!!b.selo - !!a.selo) || (!!b.destaque - !!a.destaque) || b.criado - a.criado).slice(0, 10);
+  $('railTop').innerHTML = top.map(p => { const f = S.fotosDe(p); return `<article class="mp" data-id="${p.id}" tabindex="0">
+    <div class="mp-ph">${p.selo ? `<span class="mp-b">${esc(p.selo)}</span>` : p.promo ? '<span class="mp-b">Promo</span>' : ''}<button class="mp-h ${favs.has(p.id) ? 'on' : ''}" aria-label="Favoritar ${esc(p.nome)}">♡</button>
+    <img src="${f[0]}" alt="${esc(p.nome)}" loading="lazy">${p.video ? '<span class="mp-v">▶</span>' : ''}</div>
+    <h4>${esc(p.nome)}</h4>
+    <div class="mp-f"><span>${p.precoAntigo && p.precoAntigo > p.preco ? `<s>${S.brl(p.precoAntigo)}</s>` : ''}<b>${S.brl(p.preco)}</b></span><button class="mp-add">+ Adicionar</button></div></article>`; }).join('');
+  $('railTop').addEventListener('click', e => {
+    const h = e.target.closest('.mp-h'), c = e.target.closest('.mp'); if (!c) return;
+    if (h) { e.stopPropagation(); const id = c.dataset.id; favs.has(id) ? favs.delete(id) : favs.add(id); h.classList.toggle('on'); h.textContent = h.classList.contains('on') ? '♥' : '♡'; try { localStorage.setItem('kah-favs', JSON.stringify([...favs])); } catch (x) {} return; }
+    openProduct(c.dataset.id);
+  });
+  $('railTop').querySelectorAll('.mp-h.on').forEach(h => h.textContent = '♥');
+  $('railTop').addEventListener('keydown', e => { const c = e.target.closest('.mp'); if (c && e.key === 'Enter') openProduct(c.dataset.id); });
+
+  /* monte seu look */
+  const pick = n => visiveis.find(p => p.nome === n && p.status === 'publicado');
+  const look = ['Top Tomara que Caia', 'Saia Jeans Strass', 'Tênis Plataforma'].map(pick).filter(Boolean);
+  const fallback = visiveis.filter(p => p.status === 'publicado'); while (look.length < 3 && fallback.length) { const p = fallback.shift(); if (!look.includes(p)) look.push(p); }
+  $('lookThumbs').innerHTML = look.map((p, i) => `${i ? '<i>+</i>' : ''}<button data-id="${p.id}" aria-label="${esc(p.nome)}"><img src="${S.fotosDe(p)[0]}" alt=""></button>`).join('');
+  $('lookPreco').textContent = S.brl(look.reduce((a, p) => a + (p.preco || 0), 0));
+  $('lookThumbs').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openProduct(b.dataset.id); };
+  $('lookBtn').onclick = () => look[0] && openProduct(look[0].id);
+
+  /* busca */
+  const srch = $('kbSearch');
+  document.querySelectorAll('.js-srch').forEach(b => b.addEventListener('click', () => {
+    if (b.closest('.kb-mini')) window.scrollTo({ top: 0, behavior: 'smooth' });
+    srch.classList.toggle('open'); if (srch.classList.contains('open')) setTimeout(() => srch.querySelector('input').focus({ preventScroll: true }), b.closest('.kb-mini') ? 450 : 30);
+  }));
+
+  /* barra fixa ao rolar */
+  const mini = $('kbMini');
+  new IntersectionObserver(([en]) => mini.classList.toggle('show', !en.isIntersecting), { rootMargin: '-10px 0px 0px 0px' }).observe($('topo'));
+  mini.querySelector('.js-cart').onclick = () => $('openCart').click();
+  mini.querySelector('.js-menu').onclick = () => $('burger').click();
+  const syncN = () => { mini.querySelector('.js-cartn').textContent = $('cartN').textContent; };
+  new MutationObserver(syncN).observe($('cartN'), { childList: true, characterData: true, subtree: true }); syncN();
+
+  /* aberto agora (horário de Brasília) */
+  try {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const d = parts.weekday, m = (+parts.hour % 24) * 60 + +parts.minute;
+    const faixas = d === 'Sun' ? [] : d === 'Sat' ? [[840, 1200]] : [[630, 750], [840, 1200]];
+    const aberto = faixas.some(([a, b]) => m >= a && m < b);
+    const prox = faixas.find(([a]) => m < a);
+    const hm = v => String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+    $('abertoAgora').innerHTML = aberto ? '<i></i>Aberto agora' : `<i></i>Fechado agora${prox ? ' · abre às ' + hm(prox[0]) : ''}`;
+    $('abertoAgora').classList.toggle('on', aberto);
+  } catch (x) {}
+})();
 /* destaques + vídeos */
 const capaCat = c => (videos.find(v => v.categoria === c) || videos[0] || {}).capa || 'img/logo.png';
 $('stories').innerHTML = C.destaques.map(c => `<button class="story" data-c="${c}"><span class="ring"><span style="background-image:url('${capaCat(c)}')"></span></span><small>${c}</small></button>`).join('');
@@ -1013,7 +1468,8 @@ function openProduct(id) {
   grade = {}; cor = (cur.cores || [])[0] || null;
   const f = S.fotosDe(cur), off = cur.precoAntigo && cur.precoAntigo > cur.preco ? Math.round((1 - cur.preco / cur.precoAntigo) * 100) : 0;
   /* mídia: vídeo da peça primeiro (ou prévia animada), depois as fotos */
-  const media = (cur.video ? [{ t: 'v', src: cur.video, poster: cur.poster || f[0] }] : [{ t: 'm', src: f[0] }]).concat(f.map(s => ({ t: 'f', src: s })));
+  /* com vídeo: o vídeo é a mídia principal e as fotos vêm depois. Só fotos: a primeira foto é a principal */
+  const media = (cur.video ? [{ t: 'v', src: cur.video, poster: cur.poster || f[0] }] : []).concat(f.map(s => ({ t: 'f', src: s })));
   const show = i => {
     const m = media[i], v = $('mVid'); $('mMain').dataset.t = m.t;
     $('mImg').hidden = m.t !== 'f'; v.hidden = m.t !== 'v'; $('mMock').hidden = m.t !== 'm'; $('mSnd').hidden = m.t !== 'v';
@@ -1022,12 +1478,12 @@ function openProduct(id) {
     if (m.t === 'm') { const im = $('mMock').querySelector('img'); im.src = m.src; im.alt = cur.nome; $('mMock').classList.remove('run'); void $('mMock').offsetWidth; $('mMock').classList.add('run'); }
     $('mThumbs').querySelectorAll('button').forEach((x, k) => x.classList.toggle('on', k === i));
   };
-  $('mThumbs').innerHTML = media.map((m, i) => `<button class="${m.t !== 'f' ? 'vt' : ''}" data-s="${i}" aria-label="${m.t === 'f' ? 'Foto ' + i : 'Vídeo'}"><img src="${m.t === 'v' ? m.poster : m.src}" alt="">${m.t !== 'f' ? '<span>▶</span>' : ''}</button>`).join('');
+  $('mThumbs').hidden = media.length < 2; $('mThumbs').innerHTML = media.map((m, i) => `<button class="${m.t !== 'f' ? 'vt' : ''}" data-s="${i}" aria-label="${m.t === 'f' ? 'Foto ' + i : 'Vídeo'}"><img src="${m.t === 'v' ? m.poster : m.src}" alt="">${m.t !== 'f' ? '<span>▶</span>' : ''}</button>`).join('');
   $('mThumbs').onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.s); };
   $('mSnd').onclick = () => { const v = $('mVid'); v.muted = !v.muted; $('mSnd').textContent = v.muted ? '🔇' : '🔊'; $('mSnd').setAttribute('aria-label', v.muted ? 'Ativar som' : 'Desativar som'); };
   $('mVid').muted = true; $('mSnd').textContent = '🔇';
   show(0);
-  window.__kahShow = show; window.__kahVidOff = cur.video ? 1 : 1;
+  window.__kahShow = show; window.__kahVidOff = cur.video ? 1 : 0;
   /* similares: mesma categoria primeiro */
   const sim = visiveis.filter(p => p.id !== cur.id && p.status !== 'rascunho').sort((a, b) => (b.categoria === cur.categoria) - (a.categoria === cur.categoria)).slice(0, 8);
   $('mSim').innerHTML = sim.map(p => `<button class="sc" data-id="${p.id}"><span class="sc-ph"><img src="${S.fotosDe(p)[0]}" alt="" loading="lazy">${p.video ? '<i>▶</i>' : ''}</span><b>${esc(p.nome)}</b><span>${p.preco ? S.brl(p.preco) : 'Sob consulta'}</span></button>`).join('');

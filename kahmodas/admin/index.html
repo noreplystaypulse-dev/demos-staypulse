@@ -188,6 +188,10 @@ textarea{resize:vertical}
 .pv-add{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed #F2A9CC;border-radius:14px;padding:16px;background:#FFF5FA;color:#B80F63;cursor:pointer;text-align:center}
 .pv-add b{font-size:1.4rem}.pv-add small{color:#7A6871}
 #motoTx{width:100%;border:1px solid #D9D9D9;border-radius:10px;padding:.7rem .8rem;font:inherit}
+.mtype{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mtype button{text-align:left;border:2px solid var(--line,#eee);background:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;color:inherit}
+.mtype button b{font-size:.92rem}.mtype button small{font-size:.74rem;color:var(--muted,#888);line-height:1.3}
+.mtype button.on{border-color:var(--teal);background:#FFF2F8;box-shadow:0 0 0 3px rgba(216,27,114,.12)}
 </style>
 </head>
 <body>
@@ -306,10 +310,16 @@ textarea{resize:vertical}
       <div class="photos" id="pPhotos"></div>
       <input type="file" id="pFile" accept="image/*" multiple hidden>
     </div>
-    <div class="fld"><label>Vídeo da peça <span style="text-transform:none;font-weight:400">(abre primeiro na página do produto)</span></label>
+    <div class="fld"><label>Mídia principal da peça</label>
+      <div class="mtype" id="pTipo" role="radiogroup">
+        <button type="button" data-t="foto"><b>📷 Só fotos</b><small>A 1ª foto é a principal. Suba quantas fotos quiser (até 8)</small></button>
+        <button type="button" data-t="video"><b>🎬 Vídeo + fotos</b><small>O vídeo abre primeiro e as fotos vêm depois</small></button>
+      </div>
+      <div id="pVidWrap">
       <div class="pvid" id="pVidBox"></div>
       <input type="file" id="pVidFile" accept="video/*" hidden>
       <div class="vcount mini"></div>
+      </div>
     </div>
     <div class="fld"><label>Nome da peça</label><input id="pNome" placeholder="Ex.: Conjunto canelado"></div>
     <div class="fld"><label>Categoria</label><div class="catrow"><select id="pCat"></select><button type="button" class="btn btn-soft" id="pCatAdd">＋ Nova</button></div>
@@ -599,7 +609,8 @@ $('listPromo').onchange = e => { const p = DB.produtos.find(x => x.id === e.targ
 $('saveAviso').onclick = () => { DB.aviso = $('aviso').value.trim(); persist('Aviso salvo'); };
 
 const LIM = () => +(S.CONFIG.limiteVideos || 50);
-const nVideos = () => DB.videos.filter(v => v.url && !/instagram\.com/.test(v.url)).length + DB.produtos.filter(p => p.video).length;
+/* vídeos ativos = arquivos de vídeo diferentes (o mesmo vídeo na peça e no provador conta uma vez só) */
+const nVideos = () => new Set([...DB.videos.filter(v => v.url && !/instagram\.com/.test(v.url)).map(v => v.url), ...DB.produtos.filter(p => p.video).map(p => p.video)]).size;
 function renderCount() {
   const n = nVideos(), l = LIM(), pct = Math.min(100, Math.round(n / l * 100));
   const html = `<div class="vc-top"><b>${n} de ${l} vídeos</b><span>${l - n > 0 ? (l - n) + ' livres' : 'limite atingido'}</span></div><div class="vc-bar"><i style="width:${pct}%"></i></div><small>Vídeos da loja + vídeos das peças. Excluiu um? A vaga volta na hora.</small>`;
@@ -653,19 +664,25 @@ function openProd(id) {
   ed = id ? DB.produtos.find(p => p.id === id) : null;
   fillCats(); $('pCatNew').hidden = true;
   const p = ed || { nome: '', categoria: catsLoja()[0], preco: null, precoAntigo: null, tamanhos: ['P', 'M', 'G'], cores: [], descricao: '', fotos: [], promo: false, estoque: null, status: 'rascunho' };
-  fotos = (p.fotos || []).slice(); tams = (p.tamanhos || []).slice(); cors = (p.cores || []).slice(); pVid = p.video || ''; pPoster = p.poster || '';
+  fotos = (p.fotos || []).slice(); tams = (p.tamanhos || []).slice(); cors = (p.cores || []).slice(); pVid = p.video || ''; pPoster = p.poster || ''; pTipo = pVid ? 'video' : 'foto';
   $('pTitle').textContent = ed ? 'Editar peça' : 'Nova peça';
   $('pNome').value = p.nome; $('pCat').value = p.categoria; $('pPreco').value = fmt(p.preco); $('pAntigo').value = fmt(p.precoAntigo);
   $('pDesc').value = p.descricao || ''; $('pEst').value = p.estoque ?? ''; $('pPromo').checked = !!p.promo; $('pEsg').checked = p.status === 'esgotado';
   $('pDel').style.display = ed ? '' : 'none';
   $('pPub').textContent = ed && ed.status !== 'rascunho' ? 'Salvar e publicar' : 'Publicar';
-  renderPhotos(); renderChips(); renderPVid(); renderCount(); $('shProd').classList.add('open');
+  renderPhotos(); renderChips(); renderTipo(); renderPVid(); renderCount(); $('shProd').classList.add('open');
 }
-let pVid = '', pPoster = '', pVidUrl = '';
+let pVid = '', pPoster = '', pVidUrl = '', pTipo = 'foto';
+function renderTipo() {
+  $('pTipo').querySelectorAll('button').forEach(b => { const on = b.dataset.t === pTipo; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  $('pVidWrap').hidden = pTipo !== 'video';
+}
+$('pTipo').onclick = e => { const b = e.target.closest('button[data-t]'); if (!b) return; pTipo = b.dataset.t; renderTipo(); if (pTipo === 'video' && !pVid) { if (podeVideo()) $('pVidFile').click(); } };
 async function renderPVid() {
   let u = pVid; if (/^idb:/.test(u)) { try { u = await NikVid.url(u); } catch (e) { u = ''; } } else u = fix(u);
   $('pVidBox').innerHTML = pVid ? `<video src="${u}" poster="${fix(pPoster) || ''}" muted playsinline loop autoplay></video><div class="pv-a"><b>🎬 Vídeo da peça</b><small>Aparece antes das fotos</small><label for="pVidFile" class="btn btn-soft">Trocar</label><button type="button" class="btn btn-soft" id="pVidX">Remover</button></div>`
     : `<label for="pVidFile" class="pv-add"><b>＋</b>Enviar vídeo do celular<small>Até 60 segundos · MP4 ou MOV</small></label>`;
+  renderTipo();
   const x = $('pVidX'); if (x) x.onclick = () => { if (/^idb:/.test(pVid) && (!ed || ed.video !== pVid)) NikVid.del(pVid); pVid = ''; pPoster = ''; renderPVid(); };
 }
 $('pVidFile').onchange = async e => {
@@ -681,7 +698,7 @@ function renderPhotos() {
   $('pPhotos').innerHTML = fotos.map((f, i) => `<div class="ph"><img src="${fix(f)}" alt="">${i ? '' : '<span class="cv">CAPA</span>'}<button data-i="${i}" aria-label="Remover foto">✕</button></div>`).join('') + `<label class="add" for="pFile"><b>＋</b>Adicionar fotos</label>`;
 }
 $('pPhotos').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) { fotos.splice(+b.dataset.i, 1); renderPhotos(); } };
-$('pFile').onchange = async e => { for (const f of e.target.files) { if (fotos.length >= 6) { toast('Máximo de 6 fotos por peça'); break; } fotos.push(await compress(f, 900)); } e.target.value = ''; renderPhotos(); };
+$('pFile').onchange = async e => { for (const f of e.target.files) { if (fotos.length >= 8) { toast('Máximo de 8 fotos por peça'); break; } fotos.push(await compress(f, 900)); } e.target.value = ''; renderPhotos(); };
 function renderChips() {
   const all = [...new Set([...TAMS, ...tams])], allC = [...new Set([...CORS, ...cors])];
   $('pTam').innerHTML = all.map(t => `<button type="button" class="${tams.includes(t) ? 'on' : ''}" data-v="${esc(t)}">${esc(t)}</button>`).join('') + '<button type="button" class="plus" data-add="t">＋ outro</button>';
@@ -711,7 +728,7 @@ function collect(status) {
   if (status !== 'rascunho' && !preco) { toast('Coloque o preço para publicar'); $('pPreco').focus(); return null; }
   if (status !== 'rascunho' && !tams.length) { toast('Escolha pelo menos um tamanho'); return null; }
   const est = parseInt($('pEst').value, 10);
-  return { nome, categoria: $('pCat').value, preco: preco || 0, precoAntigo: num($('pAntigo').value), tamanhos: tams.slice(), cores: cors.slice(), descricao: $('pDesc').value.trim(), video: pVid, poster: pPoster, fotos: fotos.slice(), promo: $('pPromo').checked, estoque: isNaN(est) ? null : est, status: status === 'publicado' && $('pEsg').checked ? 'esgotado' : status };
+  return { nome, categoria: $('pCat').value, preco: preco || 0, precoAntigo: num($('pAntigo').value), tamanhos: tams.slice(), cores: cors.slice(), descricao: $('pDesc').value.trim(), video: pTipo === 'video' ? pVid : '', poster: pTipo === 'video' ? pPoster : '', fotos: fotos.slice(), promo: $('pPromo').checked, estoque: isNaN(est) ? null : est, status: status === 'publicado' && $('pEsg').checked ? 'esgotado' : status };
 }
 function saveProd(status) {
   const data = collect(status); if (!data) return;
